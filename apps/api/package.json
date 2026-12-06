@@ -2,7 +2,13 @@
   "name": "@zyvo/api",
   "version": "0.0.0",
   "private": true,
+  "scripts": {
+    "dev": "cd ../.. && tsx watch --env-file-if-exists=.env apps/api/src/index.ts"
+  },
   "dependencies": {
+    "@zyvo/shared": "0.0.0",
+    "@zyvo/db": "1.0.0",
+    "@zyvo/queue": "1.0.0",
     "fastify": "^5.12.8"
   }
 }
