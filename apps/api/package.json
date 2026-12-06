@@ -1,0 +1,8 @@
+{
+  "name": "@zyvo/api",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "fastify": "^5.12.8"
+  }
+}

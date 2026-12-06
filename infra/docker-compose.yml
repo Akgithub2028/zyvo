@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zyvo-postgres
+    environment:
+      POSTGRES_USER: zyvo
+      POSTGRES_PASSWORD: zyvo_password
+      POSTGRES_DB: zyvo
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - zyvo-internal
+
+  redis:
+    image: redis:7-alpine
+    container_name: zyvo-redis
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    networks:
+      - zyvo-internal
+
+volumes:
+  pg_data:
+
+networks:
+  zyvo-internal:
+    name: zyvo-internal
+  zyvo-apps:
+    name: zyvo-apps

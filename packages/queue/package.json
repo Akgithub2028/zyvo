@@ -1,0 +1,8 @@
+{
+  "name": "@zyvo/queue",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "redis": "^6.4.0"
+  }
+}
