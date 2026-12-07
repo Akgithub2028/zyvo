@@ -49,10 +49,8 @@ http://127.0.0.1:4081 {
 	handle_path /api/* {
 		reverse_proxy 127.0.0.1:4000
 	}
+	# The dashboard is public files; every API call needs a signed-in account or an API key.
 	handle {
-		basic_auth {
-			admin {$ZYVO_ADMIN_HASH}
-		}
 		root * /srv/zyvo/apps/web/dist
 		file_server
 	}

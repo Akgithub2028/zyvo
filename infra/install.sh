@@ -7,7 +7,6 @@
 #
 # Options (each also readable from the environment variable in brackets):
 #   --domain NAME          Base domain; apps get <slug>.NAME               [ZYVO_DOMAIN]
-#   --admin-password PASS  Dashboard password (generated if omitted)       [ZYVO_ADMIN_PASSWORD]
 #   --repo URL             Git repository to install from                  [ZYVO_REPO]
 #   --branch NAME          Branch to install                               [ZYVO_BRANCH]
 #   --dir PATH             Install directory (default /srv/zyvo)          [ZYVO_DIR]
@@ -19,7 +18,6 @@ REPO="${ZYVO_REPO:-https://github.com/Akgithub2028/zyvo.git}"
 BRANCH="${ZYVO_BRANCH:-main}"
 DIR="${ZYVO_DIR:-/srv/zyvo}"
 DOMAIN="${ZYVO_DOMAIN:-}"
-ADMIN_PASSWORD="${ZYVO_ADMIN_PASSWORD:-}"
 NODE_MAJOR=24
 MAKE_SWAP=1
 ASSUME_YES=0
@@ -40,7 +38,8 @@ usage() { sed -n '2,19p' "$0" 2>/dev/null | sed 's/^# \{0,1\}//'; exit 0; }
 while [ $# -gt 0 ]; do
   case "$1" in
     --domain) DOMAIN="${2:-}"; shift 2 ;;
-    --admin-password) ADMIN_PASSWORD="${2:-}"; shift 2 ;;
+    # Accounts replaced the dashboard password; the option is accepted so older commands still run.
+    --admin-password) warn "--admin-password is no longer used: create the admin account in the dashboard"; shift 2 ;;
     --repo) REPO="${2:-}"; shift 2 ;;
     --branch) BRANCH="${2:-}"; shift 2 ;;
     --dir) DIR="${2:-}"; shift 2 ;;
@@ -191,24 +190,8 @@ API_KEY="$(env_value ZYVO_API_KEY)"
 WEBHOOK_SECRET="$(env_value GITHUB_WEBHOOK_SECRET)"
 [ -n "$API_KEY" ] || die "ZYVO_API_KEY is missing from $DIR/.env"
 
-# The dashboard password only changes on first install or when one is given explicitly.
-# The bcrypt hash ($2a$14$...) is kept out of env files: shells and systemd expand "$".
-HASH_FILE=/etc/caddy/zyvo-admin.hash
-# A generated password is saved before anything else can fail, so a failed run never loses it.
-PASSWORD_FILE=/root/.zyvo-admin-password
-if [ -n "$ADMIN_PASSWORD" ] || [ ! -s "$HASH_FILE" ]; then
-  umask 077
-  if [ -z "$ADMIN_PASSWORD" ]; then
-    ADMIN_PASSWORD=$(openssl rand -base64 18 | tr -d '/+=' | cut -c1-20)
-    printf '%s\n' "$ADMIN_PASSWORD" > "$PASSWORD_FILE"
-  else
-    rm -f "$PASSWORD_FILE"   # the operator chose this one and knows it
-  fi
-  caddy hash-password --plaintext "$ADMIN_PASSWORD" > "$HASH_FILE"
-  umask 022
-fi
-ADMIN_HASH=$(tr -d '[:space:]' < "$HASH_FILE")
-printf '%s' "$ADMIN_HASH" | grep -Eq '^[$./A-Za-z0-9]+$' || die "Unexpected password hash format in $HASH_FILE"
+# Older versions protected the dashboard with a Caddy password; accounts replaced it.
+rm -f /etc/caddy/zyvo-admin.hash /root/.zyvo-admin-password
 umask 077
 cat > /etc/caddy/zyvo.env <<EOF
 ZYVO_BASE_DOMAIN=${DOMAIN}
@@ -251,9 +234,7 @@ if [ -f /etc/caddy/Caddyfile ] && ! grep -q 'zyvo' /etc/caddy/Caddyfile; then
   cp /etc/caddy/Caddyfile "/etc/caddy/Caddyfile.before-zyvo.$(date +%Y%m%d%H%M%S)"
   info "Backed up the previous Caddyfile"
 fi
-# The hash only contains [$./A-Za-z0-9], so it is safe as a sed replacement with "|".
-sed -e "s#/srv/zyvo#${DIR}#g" -e "s|{\$ZYVO_ADMIN_HASH}|${ADMIN_HASH}|" "$DIR/infra/Caddyfile" > /etc/caddy/Caddyfile.new
-if grep -q 'ZYVO_ADMIN_HASH' /etc/caddy/Caddyfile.new; then die "Could not put the admin password hash into the Caddyfile"; fi
+sed -e "s#/srv/zyvo#${DIR}#g" "$DIR/infra/Caddyfile" > /etc/caddy/Caddyfile.new
 install -m 640 -o root -g caddy /etc/caddy/Caddyfile.new /etc/caddy/Caddyfile
 rm -f /etc/caddy/Caddyfile.new
 install -d /etc/systemd/system/caddy.service.d
@@ -277,25 +258,22 @@ fi
 dns_ip=$(getent ahostsv4 "$DOMAIN" 2>/dev/null | awk 'NR==1 {print $1}' || true)
 wild_ip=$(getent ahostsv4 "zyvo-dns-check.$DOMAIN" 2>/dev/null | awk 'NR==1 {print $1}' || true)
 
-stored_password=$(cat "$PASSWORD_FILE" 2>/dev/null || true)
 umask 077
 {
   echo "Zyvo credentials ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
-  echo "Dashboard:       https://$DOMAIN  (user: admin)"
-  if [ -n "$stored_password" ]; then echo "Admin password:  $stored_password"; else echo "Admin password:  (set with --admin-password)"; fi
-  echo "API key:         $API_KEY"
+  echo "Dashboard:       https://$DOMAIN"
+  echo "Setup key:       $API_KEY   (also the server's root API key)"
   echo "Webhook URL:     https://$DOMAIN/webhooks/github"
   echo "Webhook secret:  $WEBHOOK_SECRET"
 } > "$CREDENTIALS"
 umask 022
 chmod 600 "$CREDENTIALS"
 
-if [ -n "$stored_password" ]; then shown_password="${bold}${stored_password}${reset}"; else shown_password="(the one you set)"; fi
 printf '\n%s%sZyvo is installed.%s\n\n' "$bold" "$green" "$reset"
 cat <<EOF
   Dashboard     https://$DOMAIN
-  Sign in       user "admin", password $shown_password, then the API key below
-  API key       $API_KEY
+  First visit   create the admin account there; it asks for this setup key:
+  Setup key     ${bold}$API_KEY${reset}
   Saved to      $CREDENTIALS (root only, with the webhook secret)
 
   DNS records (at your DNS provider, pointing to this VM's public IP):
@@ -309,9 +287,9 @@ cat <<EOF
   Cloud firewall: allow inbound TCP 80 and 443 (AWS security group, GCP firewall rule,
   Azure NSG, ...). Keep every other port closed; Zyvo listens on localhost only.
 
-  GitHub pushes: in each repository's Settings > Webhooks, add https://$DOMAIN/webhooks/github
-                 (content type application/json, push events) with the webhook secret
-                 from $CREDENTIALS.
+  GitHub:        Settings > GitHub in the dashboard creates a GitHub App: private repositories
+                 and deploys on every push, with no webhooks to set up by hand.
+  CLI:           npm install -g https://$DOMAIN/zyvo-cli.tgz, then zyvo login and zyvo deploy.
   Logs:          journalctl -u zyvo@api -u zyvo@worker -u zyvo@proxy -u caddy -f
   Update:        run this installer again.
 EOF
