@@ -10,6 +10,7 @@
     "dev:api": "npm run dev --workspace @zyvo/api",
     "dev:worker": "npm run dev --workspace @zyvo/worker",
     "dev:proxy": "npm run dev --workspace @zyvo/proxy",
+    "migrate": "tsx --env-file-if-exists=.env packages/db/src/migrate.ts",
     "dev:infra": "docker compose -f infra/docker-compose.yml up -d postgres redis"
   },
   "workspaces": [
