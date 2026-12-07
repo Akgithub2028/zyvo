@@ -6,7 +6,7 @@
     "build": "tsc -p tsconfig.json && npm run build --workspace @zyvo/cli && npm run build:web",
     "dev:cli": "npm run dev --workspace @zyvo/cli --",
     "dev:web": "npm run dev --workspace @zyvo/web",
-    "build:web": "npm run build --workspace @zyvo/web",
+    "build:web": "npm run build --workspace @zyvo/web && npm run pack:web --workspace @zyvo/cli",
     "dev:api": "npm run dev --workspace @zyvo/api",
     "dev:worker": "npm run dev --workspace @zyvo/worker",
     "dev:proxy": "npm run dev --workspace @zyvo/proxy",
