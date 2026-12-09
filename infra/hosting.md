@@ -90,6 +90,70 @@ EnvironmentFile=/etc/caddy/zyvo.env
 
 6. Allow the Caddy service to traverse the checkout path and read `apps/web/dist`. Run `sudo systemctl restart caddy`, then open the HTTPS base domain and create the admin account with the setup key (`ZYVO_API_KEY`). Caddy obtains the base certificate automatically. For project hosts, Caddy checks the slug against the API before obtaining a certificate on first access. Wildcard DNS covers newly created projects with no DNS changes per project. Certificates are issued per hostname.
 
+## Run anywhere: public, LAN or tunnel mode
+
+Zyvo runs on any machine with Docker: a VPS, a home server, a laptop, a Raspberry Pi. Choose how visitors reach it with `ZYVO_MODE` (installer: `--mode`):
+
+| Mode | For | URLs | Needs |
+|---|---|---|---|
+| `public` (installer default) | a server with a public IP | `https://<slug>.<domain>`, certificates from Let's Encrypt | DNS records, ports 80 and 443 open |
+| `lan` (Compose default) | a home server or laptop, used on its own network | `http://<slug>.<domain>` | port 80 reachable on the network |
+| `tunnel` | a machine with no public IP, reachable from anywhere | `https://<slug>.<domain>`, HTTPS ends at Cloudflare | a domain on Cloudflare, no open ports |
+
+Run one Zyvo per Docker engine: each one removes app containers it does not know.
+
+### Docker Compose (Linux, Windows, macOS, amd64 and arm64)
+
+Install Docker (Docker Engine on Linux and in WSL2, or Docker Desktop on Windows and macOS), then:
+
+```sh
+git clone https://github.com/Akgithub2028/zyvo.git && cd zyvo
+docker compose up -d --build
+docker compose logs init          # the dashboard URL and the setup key
+```
+
+The first start generates the secrets (kept in the `secrets` volume) and prints the setup key. `docker compose exec api setup-key` prints it again. Open the dashboard and create the admin account with it (see Accounts). The stack is Postgres, Redis, the API, the worker, the proxy and Caddy; every app you deploy runs as a container on the same Docker engine. Zyvo mounts the Docker socket to do that, which is root-equivalent on the machine: deploy repositories you trust.
+
+Settings go in a `.env` file next to `compose.yaml`; apply changes with `docker compose up -d`:
+
+```dotenv
+ZYVO_MODE=lan                          # lan, public or tunnel
+ZYVO_BASE_DOMAIN=192-168-1-20.sslip.io # see LAN mode below; default: localhost
+# ZYVO_HTTP_PORT=80                    # host ports, if 80/443 are taken
+# ZYVO_HTTPS_PORT=443
+```
+
+Update with `git pull && docker compose up -d --build`. Once the images are published (CI pushes them on every commit to `main`), `docker compose pull && docker compose up -d` updates without building. Back up the database with `docker compose exec postgres pg_dump -U zyvo zyvo | gzip > zyvo-$(date +%F).sql.gz`.
+
+With `ZYVO_BASE_DOMAIN=localhost` the dashboard is `http://localhost` and apps are `http://<slug>.localhost`, on that machine only.
+
+### LAN mode
+
+Devices on the same network reach the dashboard at `http://<machine IP>` and apps at `http://<slug>.<base domain>`. A name for every app without setting up DNS: use `<your IP with dashes>.sslip.io` as the base domain, for example `192-168-1-20.sslip.io`. The public sslip.io DNS answers `anything.192-168-1-20.sslip.io` with `192.168.1.20`, so phones and other computers find the apps. The installer picks this domain itself with `--mode lan`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Akgithub2028/zyvo/main/infra/install.sh | sudo bash -s -- --mode lan
+```
+
+Give the machine a fixed address in your router (a DHCP reservation), since the domain contains it. Some routers block DNS answers with private addresses ("DNS rebinding protection"); allow `sslip.io` there, or use a domain from your own local DNS (for example `zyvo.home` with a wildcard entry). Apps are plain HTTP: browsers treat them as insecure origins (no service workers, no secure cookies).
+
+### Cloudflare Tunnel
+
+For a machine with no public IP, or a network where you cannot open ports. Traffic comes in through Cloudflare, which also handles HTTPS. You need a domain on Cloudflare.
+
+1. Install with `ZYVO_MODE=tunnel` (Compose) or `--mode tunnel --domain zyvo.example.com` (installer).
+2. In Cloudflare, open Zero Trust → Networks → Tunnels, create a tunnel of type cloudflared and copy the token from the install command it shows.
+3. Until the tunnel runs, open the dashboard by the machine's IP address from the same network (`http://192.168.1.20`) or on the machine itself (`http://localhost`); a bare IP address always opens the dashboard. Create the admin account, go to Settings → Cloudflare Tunnel and paste the token. Zyvo starts the connector and shows whether it is connected.
+4. In the tunnel's Public hostnames, add the base domain and `*.` the base domain, with the service the dashboard shows (`http://localhost:8081`, or `http://caddy:8081` with Compose). Cloudflare creates the DNS records.
+
+Cloudflare's free certificate covers the zone and one level of subdomains (`example.com`, `*.example.com`). With a base domain such as `zyvo.example.com`, app hosts like `app.zyvo.example.com` are two levels deep and need Advanced Certificate Manager. On the free plan, use the zone itself as the base domain, or use custom domains for apps.
+
+Custom domains work through the tunnel when they are on Cloudflare in the same account: add each as a public hostname of the tunnel (or create a proxied `CNAME` to `<tunnel id>.cfargotunnel.com`, as the Domains page shows). Zyvo checks that the domain reaches it by asking the domain itself, since DNS shows Cloudflare's addresses. A tunnel can also be added to a server in public mode; its URLs keep using the server's own certificates.
+
+### ARM64
+
+The Compose images and the installer support `arm64` (Raspberry Pi 4 and 5 with a 64-bit OS, Apple Silicon, Ampere and Graviton servers). Apps are built for the machine's own architecture, so a base image in an app's own Dockerfile must exist for arm64 (official images do). A Raspberry Pi needs 4 GB of memory or more for builds, and an SSD instead of an SD card is strongly recommended.
+
 ## Custom domains
 
 A project can also be served at your own domains. In the dashboard, open the project's Configuration → Domains, add the hostname (for example `app.example.com`), then create the DNS record the page shows: an `A` (and `AAAA` if you use IPv6) record with the server's address, or, for a subdomain, a `CNAME` to `<slug>.<base-domain>`. The page shows whether the domain's DNS reaches the server yet. Caddy obtains the certificate on the first HTTPS visit, after the API confirms the domain belongs to a project. Ports 80 and 443 must be open. With Cloudflare, use "DNS only" until the certificate is issued. A hostname can belong to one project only; removing it stops serving it within a minute. Domains added by an account that is not an admin are not served until their owner proves control of the domain: the page shows a `TXT` record (`_zyvo.<domain>` with a `zyvo-verification=...` value) to create, and the domain goes live once Zyvo sees it. Several projects can wait on the same domain; the first to publish its record gets it. Domains added by an admin go live straight away, as do domains added before verification existed. Tick **Redirect www… here** on a domain to also answer on its `www` counterpart (or, for a `www.` domain, the bare domain) and send visitors to the domain itself with a permanent redirect that keeps the path. Create the same DNS record for that name too. The counterpart is covered by the domain's own ownership proof, and it gets its certificate once the domain is live. If the counterpart is added as a domain of its own, that domain is served instead of the redirect.
