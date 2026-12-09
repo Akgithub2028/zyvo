@@ -52,7 +52,7 @@ async function buildInImage(slug: string, deploymentId: string, buildDir: string
   try {
     await buildImage(buildDir, imageTag, {
       mode: "static", envVars, onLog, signal,
-      labels: { "zyvo.managed": "true", "zyvo.project": slug, "zyvo.deployment": deploymentId },
+      labels: { "zyvo.project": slug, "zyvo.deployment": deploymentId },
     });
     await docker("docker", ["create", "--name", container, imageTag]);
     await mkdir(outputDir);

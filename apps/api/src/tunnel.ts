@@ -17,7 +17,7 @@ const docker = promisify(execFile);
 const CONTAINER = "zyvo-cloudflared";
 const IMAGE = process.env.ZYVO_CLOUDFLARED_IMAGE || "cloudflare/cloudflared:2026.11.2";
 /** Host install: cloudflared shares the host's network and reaches Caddy on localhost. */
-const NETWORK = process.env.ZYVO_TUNNEL_NETWORK || "host";
+export const TUNNEL_NETWORK = process.env.ZYVO_TUNNEL_NETWORK || "host";
 export const TUNNEL_ORIGIN = process.env.ZYVO_TUNNEL_ORIGIN || "http://localhost:8081";
 
 type TunnelToken = { accountTag: string; tunnelId: string };
@@ -62,7 +62,7 @@ async function startConnector(token: string) {
   const env = dockerEnv({ TUNNEL_TOKEN: token });
   try {
     await docker("docker", ["run", "-d", "--name", CONTAINER, "--restart", "unless-stopped",
-      "--network", NETWORK, "--label", "zyvo.system=tunnel",
+      "--network", TUNNEL_NETWORK, "--label", "zyvo.system=tunnel",
       "--log-driver=json-file", "--log-opt", "max-size=5m", "--log-opt", "max-file=2",
       ...env.args, IMAGE, "tunnel", "--no-autoupdate", "run"], { env: env.env, timeout: 300_000 });
   } catch (error) {
