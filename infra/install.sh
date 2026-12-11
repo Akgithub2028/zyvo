@@ -76,7 +76,8 @@ ask() {
   printf '%s' "$answer"
 }
 
-as_zyvo() { runuser -u "$ZYVO_USER" -- env HOME="/home/$ZYVO_USER" bash -c "cd '$DIR' && $1"; }
+# From /: the folder the installer was started in (a home folder, /root) may be closed to that user.
+as_zyvo() { (cd / && runuser -u "$ZYVO_USER" -- env HOME="/home/$ZYVO_USER" bash -c "cd '$DIR' && $1"); }
 env_value() { [ -f "$DIR/.env" ] && sed -n "s/^$1=//p" "$DIR/.env" | tail -n 1 || true; }
 random_hex() { openssl rand -hex "${1:-32}"; }
 
@@ -218,7 +219,7 @@ if [ -d "$DIR/.git" ]; then
 else
   [ ! -e "$DIR" ] || [ -z "$(ls -A "$DIR")" ] || die "$DIR exists and is not a Zyvo checkout"
   install -d -o "$ZYVO_USER" -g "$ZYVO_USER" "$DIR"
-  runuser -u "$ZYVO_USER" -- git clone --quiet --branch "$BRANCH" "$REPO" "$DIR"
+  ( cd / && runuser -u "$ZYVO_USER" -- git clone --quiet --branch "$BRANCH" "$REPO" "$DIR" )
   info "Cloned $(as_zyvo 'git rev-parse --short HEAD')"
 fi
 
