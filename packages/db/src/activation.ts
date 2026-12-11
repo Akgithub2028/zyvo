@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { createRedisClient } from "@zyvo/queue";
 import { mappedPort, removeContainer, retireContainer, runContainer, waitForReady } from "@zyvo/shared/container";
 import { db } from "./client.js";
+import { projectEnv } from "./databases.js";
 
 type RuntimeConfig = { port: number; env: Record<string, string> };
 type Artifact =
@@ -52,7 +53,7 @@ export async function activateDeployment(redis: ReturnType<typeof createRedisCli
         artifact = { staticDir: target.static_dir };
       } else {
         candidate = `zyvo-${project.slug}-${randomUUID()}`;
-        const config = { port: project.container_port, env: project.env_vars ?? {} };
+        const config = { port: project.container_port, env: await projectEnv(projectId, project.env_vars, client) };
         await runContainer(candidate, target.image_tag, config.port, config.env, project,
           { labels: { "zyvo.project": project.slug, "zyvo.deployment": deploymentId } });
         const port = await mappedPort(candidate, config.port);
