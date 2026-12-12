@@ -5,7 +5,7 @@ import { db } from "@zyvo/db";
 import type { createRedisClient } from "@zyvo/queue";
 import { dockerEnv, instanceId } from "@zyvo/shared/container";
 import { domainKey } from "@zyvo/shared/domain";
-import { requireAdmin } from "./auth.js";
+import { canAccessProject, requireAdmin } from "./auth.js";
 import { TUNNEL_NETWORK, TUNNEL_ORIGIN } from "./tunnel.js";
 
 /**
@@ -246,6 +246,7 @@ export function registerFunnels(app: FastifyInstance, redis: Redis) {
     const projectId = req.body.projectId ?? null;
     let fallback = "zyvo";
     if (projectId) {
+      if (!await canAccessProject(req.caller, projectId)) return reply.code(404).send({ error: "Project not found" });
       const { rows: [project] } = await db.query("SELECT slug FROM projects WHERE id = $1 AND server_id IS NULL", [projectId]);
       if (!project) return reply.code(404).send({ error: "Project not found" });
       fallback = project.slug;
