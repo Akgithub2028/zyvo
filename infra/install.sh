@@ -281,11 +281,16 @@ as_zyvo "npm run migrate --silent"
 info "Database ready and migrated"
 
 step "Starting Zyvo services"
+install -d -m 755 /usr/local/lib/zyvo-journal
+install -m 644 "$DIR/infra/journal.mjs" "$DIR/apps/api/src/service-events.ts" /usr/local/lib/zyvo-journal/
+install -m 644 "$DIR/infra/zyvo-journal.service" /etc/systemd/system/
 install -m 644 "$DIR/infra/zyvo@.service" /etc/systemd/system/zyvo@.service
 if [ "$DIR" != /srv/zyvo ]; then
   sed -i "s#/srv/zyvo#${DIR}#g" /etc/systemd/system/zyvo@.service
 fi
 systemctl daemon-reload
+systemctl enable zyvo-journal >/dev/null 2>&1
+systemctl restart zyvo-journal
 systemctl enable zyvo@api zyvo@worker zyvo@proxy >/dev/null 2>&1
 # restart, not start: a rerun must pick up the new code.
 systemctl restart zyvo@api zyvo@worker zyvo@proxy

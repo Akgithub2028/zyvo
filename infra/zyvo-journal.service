@@ -1,0 +1,22 @@
+[Unit]
+Description=Zyvo filtered service logs
+After=systemd-journald.service
+
+[Service]
+DynamicUser=yes
+Group=zyvo
+SupplementaryGroups=systemd-journal
+RuntimeDirectory=zyvo-journal
+RuntimeDirectoryMode=0750
+ExecStart=/usr/bin/node --experimental-strip-types /usr/local/lib/zyvo-journal/journal.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateNetwork=true
+PrivateTmp=true
+ProtectHome=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
