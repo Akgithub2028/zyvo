@@ -23,22 +23,15 @@ case "${1:-api}" in
       mv "$PG_SECRET.tmp" "$PG_SECRET"
       mv "$SECRETS.tmp" "$SECRETS"
       echo "Zyvo: created new secrets."
-      first=1
-    else
-      first=0
     fi
-    . "$SECRETS"
     case "${ZYVO_MODE:-lan}" in
       public|tunnel) dashboard="https://${ZYVO_BASE_DOMAIN:-localhost}" ;;
       *) port="${ZYVO_HTTP_PORT:-80}"; [ "$port" = 80 ] && port="" || port=":$port"
          dashboard="http://${ZYVO_BASE_DOMAIN:-localhost}$port" ;;
     esac
     echo "Zyvo dashboard: $dashboard (mode: ${ZYVO_MODE:-lan})"
-    if [ "$first" = 1 ]; then
-      echo "Setup key (asked once, to create the admin account): $ZYVO_API_KEY"
-    else
-      echo "Show the setup key with: docker compose exec api setup-key"
-    fi
+    # The setup key remains a root credential. Keep it out of persistent Docker logs.
+    echo "Show the setup key with: docker compose --env-file zyvo.env exec api setup-key"
     exit 0
     ;;
   api|worker|proxy)

@@ -1,4 +1,7 @@
-export const baseDomain = (process.env.ZYVO_BASE_DOMAIN || "localhost").toLowerCase();
+import { readFileSync, watchFile } from "node:fs";
+import path from "node:path";
+
+const defaultDomain = (process.env.ZYVO_BASE_DOMAIN || "localhost").toLowerCase();
 
 /**
  * How visitors reach this server:
@@ -7,8 +10,40 @@ export const baseDomain = (process.env.ZYVO_BASE_DOMAIN || "localhost").toLowerC
  * - tunnel: no public IP; a Cloudflare Tunnel carries traffic and HTTPS ends at Cloudflare.
  */
 export type ZyvoMode = "public" | "lan" | "tunnel";
-export const zyvoMode: ZyvoMode = (["public", "lan", "tunnel"] as const)
+const defaultMode: ZyvoMode = (["public", "lan", "tunnel"] as const)
   .find(mode => mode === process.env.ZYVO_MODE?.trim().toLowerCase()) ?? "public";
+
+export const networkDefaults = { mode: defaultMode, baseDomain: defaultDomain };
+export let baseDomain = defaultDomain;
+export let zyvoMode: ZyvoMode = defaultMode;
+export const networkFile = process.env.ZYVO_NETWORK_DIR && path.join(process.env.ZYVO_NETWORK_DIR, "dashboard");
+
+export function validNetwork(mode: string, domain: string) {
+  return ["lan", "public", "tunnel"].includes(mode) && domain.length <= 253 &&
+    domain.split(".").every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) &&
+    !/^[\d.]+$/.test(domain) && (mode === "lan" || (domain.includes(".") && !domain.endsWith(".localhost")));
+}
+
+// API, proxy and worker share an atomically replaced two-line file in Compose.
+export function refreshNetwork() {
+  if (!networkFile) return;
+  try {
+    const [mode, domain] = readFileSync(networkFile, "utf8").split("\n");
+    if (!domain || !validNetwork(mode, domain)) throw new Error("Invalid saved network settings");
+    baseDomain = domain;
+    zyvoMode = mode as ZyvoMode;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+    baseDomain = defaultDomain;
+    zyvoMode = defaultMode;
+  }
+}
+if (networkFile) {
+  refreshNetwork();
+  watchFile(networkFile, { interval: 500, persistent: false }, () => {
+    try { refreshNetwork(); } catch (err) { console.error("Network settings:", (err as Error).message); }
+  });
+}
 
 /** The port Caddy serves plain HTTP on, for URLs in LAN mode. */
 const httpPort = Number(process.env.ZYVO_HTTP_PORT) || 80;
