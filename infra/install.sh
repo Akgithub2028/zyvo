@@ -91,6 +91,8 @@ case "${ID:-} ${ID_LIKE:-}" in
   *) die "This installer supports Ubuntu and Debian. For other systems follow infra/hosting.md." ;;
 esac
 command -v systemctl >/dev/null && [ -d /run/systemd/system ] || die "systemd is required"
+exec 9>/run/zyvo-install.lock
+flock -n 9 || die "Another Zyvo update is in progress"
 case "$(uname -m)" in x86_64|aarch64|arm64) ;; *) die "Unsupported CPU architecture: $(uname -m)" ;; esac
 
 # A rerun keeps the mode and the domain from the existing configuration.
@@ -133,7 +135,7 @@ info "Memory: ${mem_mb} MB, free disk: ${disk_gb} GB"
 step "Installing base packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq ca-certificates curl git gnupg openssl debian-keyring debian-archive-keyring apt-transport-https >/dev/null
+apt-get install -y -qq ca-certificates curl git gnupg openssl rsync debian-keyring debian-archive-keyring apt-transport-https >/dev/null
 
 if [ "$MAKE_SWAP" = 1 ] && [ "$mem_mb" -lt 2500 ] && [ -z "$(swapon --show --noheadings)" ]; then
   step "Adding a 2 GB swap file (small VM; builds need the headroom)"
@@ -268,7 +270,19 @@ chmod 600 /etc/caddy/zyvo.env
 
 # ---------------------------------------------------------------------------------------------
 step "Installing dependencies and building the dashboard"
-as_zyvo "npm ci --no-audit --no-fund --loglevel=error && npm run build:web --silent" >/dev/null
+# Keep the served dashboard in place while Vite empties its output directory.
+as_zyvo 'set -e
+  npm ci --no-audit --no-fund --loglevel=error
+  mkdir -p tmp
+  stage=$(mktemp -d "$PWD/tmp/web.XXXXXXXX")
+  npm run build --silent --workspace @zyvo/web -- --outDir "$stage"
+  archive=$(cd apps/cli && npm pack --silent --pack-destination "$stage")
+  mv "$stage/$archive" "$stage/zyvo-cli.tgz"
+  test -s "$stage/index.html"
+  chmod 755 "$stage"
+  mkdir -p apps/web/dist
+  rsync -a --delay-updates --delete-after "$stage/" apps/web/dist/
+  rm -r "$stage"' >/dev/null
 info "Dashboard built"
 
 step "Starting Postgres and Redis"
@@ -284,23 +298,15 @@ step "Starting Zyvo services"
 install -d -m 755 /usr/local/lib/zyvo-journal
 install -m 644 "$DIR/infra/journal.mjs" "$DIR/apps/api/src/service-events.ts" /usr/local/lib/zyvo-journal/
 install -m 644 "$DIR/infra/zyvo-journal.service" /etc/systemd/system/
-install -m 644 "$DIR/infra/zyvo@.service" /etc/systemd/system/zyvo@.service
-if [ "$DIR" != /srv/zyvo ]; then
-  sed -i "s#/srv/zyvo#${DIR}#g" /etc/systemd/system/zyvo@.service
-fi
-systemctl daemon-reload
-systemctl enable zyvo-journal >/dev/null 2>&1
-systemctl restart zyvo-journal
-systemctl enable zyvo@api zyvo@worker zyvo@proxy >/dev/null 2>&1
-# restart, not start: a rerun must pick up the new code.
-systemctl restart zyvo@api zyvo@worker zyvo@proxy
-for _ in $(seq 1 60); do
-  curl -fsS http://127.0.0.1:4000/health >/dev/null 2>&1 && break
-  sleep 1
+for unit in zyvo@.service zyvo-standby@.service; do
+  install -m 644 "$DIR/infra/$unit" "/etc/systemd/system/$unit"
+  if [ "$DIR" != /srv/zyvo ]; then
+    sed -i "s#/srv/zyvo#${DIR}#g" "/etc/systemd/system/$unit"
+  fi
 done
-curl -fsS http://127.0.0.1:4000/health >/dev/null 2>&1 \
-  || die "The API did not become healthy. See: journalctl -u zyvo@api -n 50"
-info "API, worker and proxy are running"
+source "$DIR/infra/rolling-update.sh"
+install_listener api 4000
+install_listener proxy 8080
 
 if [ "$MODE" = public ]; then step "Configuring Caddy (HTTPS)"; else step "Configuring Caddy (plain HTTP, $MODE mode)"; fi
 if [ -f /etc/caddy/Caddyfile ] && ! grep -q 'zyvo' /etc/caddy/Caddyfile; then
@@ -316,15 +322,19 @@ for pair in "$caddyfile:Caddyfile" "zyvo-common.caddy:zyvo-common.caddy"; do
   rm -f "$target.new"
 done
 install -d /etc/systemd/system/caddy.service.d
-printf '[Service]\nEnvironmentFile=/etc/caddy/zyvo.env\n' > /etc/systemd/system/caddy.service.d/zyvo.conf
+printf '[Service]\nEnvironmentFile=/etc/caddy/zyvo.env\nEnvironmentFile=-%s\n' "$upstreams" \
+  > /etc/systemd/system/caddy.service.d/zyvo.conf
 systemctl daemon-reload
 # Caddy serves the dashboard files directly, so it must be able to reach them.
 chmod o+x "$DIR" "$DIR/apps" "$DIR/apps/web"
 ( set -a; . /etc/caddy/zyvo.env; set +a
   caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 \
     || caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile ) || die "The generated Caddyfile is invalid"
-systemctl enable caddy >/dev/null 2>&1
-systemctl restart caddy
+step "Updating Zyvo listeners and worker"
+systemctl enable caddy zyvo-journal zyvo@api zyvo@worker zyvo@proxy zyvo-api.socket zyvo-proxy.socket >/dev/null
+systemctl restart zyvo-journal
+rollout
+info "API, worker and proxy are running"
 info "Caddy is serving $DOMAIN and *.$DOMAIN"
 
 # A tunnel needs no inbound ports at all; a LAN only plain HTTP.
