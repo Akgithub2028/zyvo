@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#faf9f6" name="theme-color"/>
+  <title>
+   Zyvo — Ship on your own terms.
+  </title>
+  <meta content="The self-hosted deployment platform for developers. Deploy from Git or your terminal, manage databases, and run apps on infrastructure you own." name="description"/>
+  <meta content="Zyvo — Ship on your own terms." property="og:title"/>
+  <meta content="Your apps, on your own servers. Deploy, scale and manage your projects from one dashboard." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <header class="site-header">
+   <nav aria-label="Main navigation" class="nav wrap">
+    <a aria-label="Zyvo home" class="logo" href="#top">
+     <img alt="" height="32" src="favicon.svg" width="32"/>
+     zyvo
+     <span>
+      .
+     </span>
+    </a>
+    <button aria-controls="nav-links" aria-expanded="false" class="menu-toggle" type="button">
+     Menu
+     <span aria-hidden="true">
+      ☰
+     </span>
+    </button>
+    <div class="nav-links" id="nav-links">
+     <a href="#features">
+      Features
+     </a>
+     <a href="#how-it-works">
+      How it works
+     </a>
+     <a href="https://github.com/Akgithub2028/zyvo/tree/main/docs">
+      Docs ↗
+     </a>
+    </div>
+    <div class="nav-actions">
+     <a class="github-link" href="https://github.com/Akgithub2028/zyvo">
+      GitHub ↗
+     </a>
+     <a class="button button-small dark" href="#get-started">
+      Get started
+      <span aria-hidden="true">
+       ↗
+      </span>
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main id="main">
+   <section class="hero wrap" id="top">
+    <div class="hero-copy">
+     <div class="eyebrow">
+      <span class="pulse">
+      </span>
+      SELF-HOSTED DEPLOYMENTS
+     </div>
+     <h1>
+      Ship on your
+      <br class="desktop-break"/>
+      own
+      <em>
+       terms.
+      </em>
+     </h1>
+     <p>
+      From first commit to production. Zyvo makes deploying apps, managing databases and running your own infrastructure feel effortless.
+     </p>
+     <div class="hero-actions">
+      <a class="button primary" href="#get-started">
+       Start deploying
+       <span aria-hidden="true">
+        ↗
+       </span>
+      </a>
+      <a class="button outline" href="https://github.com/Akgithub2028/zyvo">
+       Explore on GitHub
+       <span aria-hidden="true">
+        ↗
+       </span>
+      </a>
+     </div>
+     <div class="hero-note">
+      <span class="check">
+       ✓
+      </span>
+      Your server. Your stack. Your control.
+     </div>
+    </div>
+    <div aria-label="Illustration of the Zyvo deployment dashboard" class="hero-visual">
+     <div class="visual-glow">
+     </div>
+     <div class="dashboard">
+      <div class="window-bar">
+       <div class="window-dots">
+        <i>
+        </i>
+        <i>
+        </i>
+        <i>
+        </i>
+       </div>
+       <span>
+        zyvo.localhost / projects
+       </span>
+       <span class="window-lock">
+        ▣
+       </span>
+      </div>
+      <div class="dashboard-shell">
+       <aside aria-hidden="true" class="dashboard-side">
+        <div class="mini-logo">
+         <img alt="" src="favicon.svg"/>
+         zyvo
+         <span>
+          .
+         </span>
+        </div>
+        <div class="workspace-name">
+         <span class="avatar">
+          S
+         </span>
+         <span>
+          Studio
+          <br/>
+          <small>
+           Workspace
+          </small>
+         </span>
+         <b>
+          ⌄
+         </b>
+        </div>
+        <div class="mini-label">
+         WORKSPACE
+        </div>
+        <div class="side-item active">
+         <i>
+          ▦
+         </i>
+         Projects
+        </div>
+        <div class="side-item">
+         <i>
+          ▤
+         </i>
+         Databases
+        </div>
+        <div class="side-item">
+         <i>
+          ◫
+         </i>
+         Servers
+        </div>
+        <div class="side-item">
+         <i>
+          ⌁
+         </i>
+         Activity
+        </div>
+        <div class="side-item">
+         <i>
+          ⚙
+         </i>
+         Settings
+        </div>
+        <div class="side-bottom">
+         <span class="pulse">
+         </span>
+         Local server online
+        </div>
+       </aside>
+       <div class="dashboard-content">
+        <div class="dash-top">
+         <div>
+          <small>
+           Workspace / Projects
+          </small>
+          <h2>
+           Projects
+          </h2>
+          <p>
+           Manage everything you ship.
+          </p>
+         </div>
+         <span class="mini-button">
+          ＋ New project
+         </span>
+        </div>
+        <div class="stats">
+         <div>
+          <small>
+           Projects
+          </small>
+          <strong>
+           3
+          </strong>
+          <span>
+           All active
+          </span>
+         </div>
+         <div>
+          <small>
+           Deployments
+          </small>
+          <strong>
+           24
+          </strong>
+          <span class="green">
+           ↑ 6 this week
+          </span>
+         </div>
+         <div>
+          <small>
+           Server health
+          </small>
+          <strong>
+           Healthy
+          </strong>
+          <span class="green">
+           ● Online
+          </span>
+         </div>
+        </div>
+        <div class="dash-section-title">
+         Your projects
+         <span>
+          •••
+         </span>
+        </div>
+        <div class="project-row">
+         <span class="app-icon app-one">
+          N
+         </span>
+         <div>
+          <b>
+           studio-web
+          </b>
+          <small>
+           studio-web.localhost
+          </small>
+         </div>
+         <span class="project-status">
+          <i>
+          </i>
+          Live
+         </span>
+         <span class="row-time">
+          2m ago
+         </span>
+        </div>
+        <div class="project-row">
+         <span class="app-icon app-two">
+          P
+         </span>
+         <div>
+          <b>
+           api-service
+          </b>
+          <small>
+           api-service.localhost
+          </small>
+         </div>
+         <span class="project-status">
+          <i>
+          </i>
+          Live
+         </span>
+         <span class="row-time">
+          1h ago
+         </span>
+        </div>
+        <div class="project-row">
+         <span class="app-icon app-three">
+          ◆
+         </span>
+         <div>
+          <b>
+           docs
+          </b>
+          <small>
+           docs.localhost
+          </small>
+         </div>
+         <span class="project-status">
+          <i>
+          </i>
+          Live
+         </span>
+         <span class="row-time">
+          3h ago
+         </span>
+        </div>
+        <div class="mini-chart">
+         <div>
+          <b>
+           Deployment activity
+          </b>
+          <small>
+           Last 7 days
+          </small>
+         </div>
+         <div aria-hidden="true" class="bars">
+          <i style="--h:30%">
+          </i>
+          <i style="--h:60%">
+          </i>
+          <i style="--h:44%">
+          </i>
+          <i style="--h:82%">
+          </i>
+          <i style="--h:55%">
+          </i>
+          <i style="--h:100%">
+          </i>
+          <i style="--h:75%">
+          </i>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="deploy-toast">
+      <div class="toast-icon">
+       ✓
+      </div>
+      <div>
+       <b>
+        Deployment ready
+       </b>
+       <small>
+        studio-web is now live
+       </small>
+      </div>
+      <span>
+       Just now
+      </span>
+     </div>
+     <div class="visual-caption">
+      Product preview · example workspace
+     </div>
+    </div>
+   </section>
+   <section aria-label="Supported technologies" class="stack-strip">
+    <div class="wrap stack-inner">
+     <p>
+      Works with the tools you already use
+     </p>
+     <div class="stack-items">
+      <span>
+       <b class="stack-mark">
+        ◈
+       </b>
+       GitHub
+      </span>
+      <span>
+       <b class="stack-mark">
+        ▦
+       </b>
+       Docker
+      </span>
+      <span>
+       <b class="stack-mark">
+        ⬡
+       </b>
+       Node.js
+      </span>
+      <span>
+       <b class="stack-mark">
+        ◐
+       </b>
+       Python
+      </span>
+      <span>
+       <b class="stack-mark">
+        ▱
+       </b>
+       PostgreSQL
+      </span>
+      <span>
+       <b class="stack-mark">
+        ▰
+       </b>
+       Redis
+      </span>
+     </div>
+    </div>
+   </section>
+   <section class="section wrap" id="features">
+    <div class="section-heading">
+     <div>
+      <div class="eyebrow orange">
+       EVERYTHING YOU NEED
+      </div>
+      <h2>
+       Build more.
+       <br/>
+       Manage less.
+      </h2>
+     </div>
+     <p>
+      A developer-friendly control panel for everything between your code and the people using it.
+     </p>
+    </div>
+    <div class="feature-grid">
+     <article class="feature feature-wide">
+      <div class="feature-copy">
+       <span class="feature-icon">
+        ⌘
+       </span>
+       <h3>
+        From push to production
+       </h3>
+       <p>
+        Connect GitHub or deploy straight from your terminal. Automatic builds and health checks take care of the release.
+       </p>
+      </div>
+      <div aria-label="Git push, build, health check, live" class="flow-art">
+       <div class="flow-step">
+        <span>
+         ↗
+        </span>
+        Git push
+       </div>
+       <span class="flow-line">
+       </span>
+       <div class="flow-step">
+        <span>
+         ▦
+        </span>
+        Build
+       </div>
+       <span class="flow-line">
+       </span>
+       <div class="flow-step success">
+        <span>
+         ✓
+        </span>
+        Live
+       </div>
+      </div>
+     </article>
+     <article class="feature">
+      <span class="feature-icon">
+       ▤
+      </span>
+      <h3>
+       Databases, ready to go
+      </h3>
+      <p>
+       Provision PostgreSQL, Redis, MySQL, MariaDB or MongoDB with scheduled backups.
+      </p>
+      <div aria-hidden="true" class="database-art">
+       <span>
+        PostgreSQL
+       </span>
+       <span>
+        Redis
+       </span>
+       <span>
+        MySQL
+       </span>
+       <span>
+        MongoDB
+       </span>
+      </div>
+     </article>
+     <article class="feature">
+      <span class="feature-icon">
+       ◎
+      </span>
+      <h3>
+       Your domain, your rules
+      </h3>
+      <p>
+       Connect custom domains and enable automatic HTTPS on a public server. Share local apps through tunnels.
+      </p>
+      <div class="domain-art">
+       <span class="green">
+        ●
+       </span>
+       app.yourdomain.com
+       <span>
+        ✓ HTTPS
+       </span>
+      </div>
+     </article>
+     <article class="feature">
+      <span class="feature-icon">
+       ↶
+      </span>
+      <h3>
+       Release with confidence
+      </h3>
+      <p>
+       Health checks protect live traffic during standard app deployments. Roll back when you need to.
+      </p>
+      <div class="release-art">
+       <span>
+        <i>
+        </i>
+        v1.4.2
+        <b>
+         Current
+        </b>
+       </span>
+       <span>
+        <i>
+        </i>
+        v1.4.1
+        <b>
+         Previous
+        </b>
+       </span>
+      </div>
+     </article>
+     <article class="feature">
+      <span class="feature-icon">
+       ◫
+      </span>
+      <h3>
+       One place for your stack
+      </h3>
+      <p>
+       Manage multiple servers, live logs, usage metrics and team permissions in one dashboard.
+      </p>
+      <div aria-hidden="true" class="metrics-art">
+       <span>
+        CPU 24%
+       </span>
+       <i>
+       </i>
+       <span>
+        Memory 48%
+       </span>
+       <i>
+       </i>
+      </div>
+     </article>
+    </div>
+   </section>
+   <section class="how-section" id="how-it-works">
+    <div class="wrap section how-inner">
+     <div class="section-heading">
+      <div>
+       <div class="eyebrow orange">
+        HOW IT WORKS
+       </div>
+       <h2>
+        Three steps. You're live.
+       </h2>
+      </div>
+      <p>
+       Run Zyvo on a laptop, home server or VPS with Docker. Deploy your projects from anywhere.
+      </p>
+     </div>
+     <div class="steps">
+      <article>
+       <span class="step-no">
+        01
+       </span>
+       <h3>
+        Install Zyvo
+       </h3>
+       <p>
+        Spin up your own instance on a machine you control.
+       </p>
+       <a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/compose.md">
+        Installation guide ↗
+       </a>
+      </article>
+      <article>
+       <span class="step-no">
+        02
+       </span>
+       <h3>
+        Connect your code
+       </h3>
+       <p>
+        Link a Git repository or use the CLI to deploy a local folder.
+       </p>
+       <a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/deploy/github.md">
+        GitHub integration ↗
+       </a>
+      </article>
+      <article>
+       <span class="step-no">
+        03
+       </span>
+       <h3>
+        Ship and manage
+       </h3>
+       <p>
+        Watch builds, attach a domain, monitor your apps and roll out updates.
+       </p>
+       <a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/deploy/builds.md">
+        Builds and releases ↗
+       </a>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="section wrap" id="get-started">
+    <div class="quickstart">
+     <div class="quick-copy">
+      <div class="eyebrow">
+       <span class="pulse">
+       </span>
+       GET STARTED
+      </div>
+      <h2>
+       Make it yours.
+      </h2>
+      <p>
+       Install Zyvo with Docker and take control of how your apps go live.
+      </p>
+      <a class="button primary" href="https://github.com/Akgithub2028/zyvo">
+       View repository ↗
+      </a>
+      <a class="quick-link" href="https://github.com/Akgithub2028/zyvo/blob/main/docs/start/vps.md">
+       Deploy on a VPS ↗
+      </a>
+     </div>
+     <div class="terminal">
+      <div class="terminal-top">
+       <div class="window-dots">
+        <i>
+        </i>
+        <i>
+        </i>
+        <i>
+        </i>
+       </div>
+       <span>
+        Quickstart
+       </span>
+      </div>
+      <div aria-label="Operating system" class="terminal-tabs" role="tablist">
+       <button aria-controls="install-panel" aria-selected="true" data-os="unix" id="unix-tab" role="tab">
+        Linux / macOS
+       </button>
+       <button aria-controls="install-panel" aria-selected="false" data-os="windows" id="windows-tab" role="tab" tabindex="-1">
+        Windows
+       </button>
+      </div>
+      <div aria-labelledby="unix-tab" class="terminal-code" id="install-panel" role="tabpanel">
+       <pre><code id="install-code">git clone https://github.com/Akgithub2028/zyvo.git
+cd zyvo
+sh install.sh --build</code></pre>
+       <button class="copy-button" id="copy-command" type="button">
+        Copy
+        <span aria-hidden="true">
+         ▢
+        </span>
+       </button>
+      </div>
+      <p class="terminal-note">
+       Requires Git and Docker. Open
+       <a href="http://127.0.0.1:4080/">
+        localhost:4080
+       </a>
+       after setup.
+      </p>
+      <span aria-live="polite" class="sr-only" id="copy-status">
+      </span>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="footer wrap">
+   <div>
+    <a class="logo" href="#top">
+     <img alt="" height="30" src="favicon.svg" width="30"/>
+     zyvo
+     <span>
+      .
+     </span>
+    </a>
+    <p>
+     Your apps, on your own servers.
+    </p>
+   </div>
+   <div class="footer-links">
+    <a href="https://github.com/Akgithub2028/zyvo">
+     GitHub ↗
+    </a>
+    <a href="https://github.com/Akgithub2028/zyvo/tree/main/docs">
+     Documentation ↗
+    </a>
+    <a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">
+     Educational license ↗
+    </a>
+    <a href="https://github.com/Akgithub2028">
+     Aayaann Kausar ↗
+    </a>
+   </div>
+  </footer>
+ </body>
+</html>

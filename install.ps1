@@ -67,7 +67,7 @@ try {
         Invoke-ZyvoControl stop
         return
     }
-    $file = if ($fresh) { 'zyvo.env.example' } else { 'zyvo.env' }
+    $file = if ($fresh) { 'infra/docker/zyvo.env.example' } else { 'zyvo.env' }
     $settings = @{}
     foreach ($line in Get-Content -LiteralPath $file) {
         if ($line -cmatch '^(ZYVO_MODE|ZYVO_BASE_DOMAIN|ZYVO_HTTP_PORT|ZYVO_HTTPS_PORT|ZYVO_LOCAL_PORT)=(.*)$') {

@@ -17,6 +17,7 @@ x-zyvo: &zyvo
   image: ${ZYVO_IMAGE:-ghcr.io/akgithub2028/zyvo}:${ZYVO_VERSION:-latest}
   build:
     context: .
+    dockerfile: infra/docker/Dockerfile
     target: zyvo
   restart: unless-stopped
   environment: &zyvo-env
@@ -150,6 +151,7 @@ services:
     image: ${ZYVO_IMAGE:-ghcr.io/akgithub2028/zyvo}-caddy:${ZYVO_VERSION:-latest}
     build:
       context: .
+      dockerfile: infra/docker/Dockerfile
       target: caddy
     restart: unless-stopped
     environment:

@@ -24,7 +24,7 @@ function run(command, ...args) {
   if (result.status !== 0) throw new Error(command + " failed: " + result.stderr.replace(/[a-f0-9]{64}/g, "[hidden]"));
   return result.stdout;
 }
-const compose = (...args) => run("docker", "compose", "-p", project, "-f", "compose.yaml", "--env-file", "zyvo.env.example", ...args);
+const compose = (...args) => run("docker", "compose", "-p", project, "-f", "compose.yaml", "--env-file", "infra/docker/zyvo.env.example", ...args);
 const shellOnly = process.argv.includes("--shell-only");
 const current = tag === "source" || process.argv.includes("--current");
 const cli = process.argv.includes("--cli") && resolve("apps/cli/dist/index.js");
@@ -36,7 +36,7 @@ const shell = (...args) => run(sh, "install.sh", "--offline", ...args);
 mkdirSync(file("infra/docker"), { recursive: true });
 for (const name of ["install.sh", "install.ps1", "infra/docker/welcome.mjs", "infra/docker/entrypoint.sh", "infra/docker/local.caddy", "infra/docker/control.mjs", "infra/docker/pause.mjs"]) copyFileSync(name, file(name));
 writeFileSync(file(".env"), "ZYVO_MODE=tunnel\nZYVO_BASE_DOMAIN=dev.test\n");
-writeFileSync(file("zyvo.env.example"), readFileSync("zyvo.env.example", "utf8")
+writeFileSync(file("infra/docker/zyvo.env.example"), readFileSync("infra/docker/zyvo.env.example", "utf8")
   .replace("# ZYVO_VERSION=latest", "ZYVO_VERSION=" + tag)
   .replace("=4080", "=18983").replace("=80", "=18981").replace("=443", "=18982").replace("# ZYVO_JANITOR_INTERVAL_HOURS=6", "ZYVO_JANITOR_INTERVAL_HOURS=0"));
 writeFileSync(file("compose.yaml"), readFileSync("compose.yaml", "utf8")

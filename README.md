@@ -150,6 +150,8 @@ Back up [the database and secrets](docs/compose.md#backups) before you update.
 
 ## Documentation
 
+Maintained by **[Aayaann Kausar](https://github.com/Akgithub2028)**.
+
 Read the docs at **[GitHub documentation](https://github.com/Akgithub2028/zyvo/tree/main/docs)** or in this repository.
 
 | Topic | Guides |
@@ -157,12 +159,8 @@ Read the docs at **[GitHub documentation](https://github.com/Akgithub2028/zyvo/t
 | **Deploy** | [CLI](docs/deploy/cli.md) · [GitHub and previews](docs/deploy/github.md) · [Node and Next.js](docs/deploy/node.md) · [Python](docs/deploy/python.md) · [Static sites](docs/deploy/static.md) · [Compose stacks](docs/deploy/compose.md) · [Monorepos](docs/deploy/monorepo.md) · [Builds and rollbacks](docs/deploy/builds.md) |
 | **Manage** | [Settings and updates](docs/compose.md) · [Custom domains](docs/domains.md) · [Databases and backups](docs/databases.md) · [Accounts and teams](docs/accounts.md) · [Logs and hardware usage](docs/logs.md) |
 | **Understand** | [Concepts](docs/concepts.md) · [Architecture](docs/architecture.md) · [Troubleshooting](docs/troubleshooting.md) |
-| **Develop** | [Local development](docs/development.md) · [CI/CD](infra/cicd.md) |
+| **Develop** | [Local development](docs/development.md) · [CI/CD](infra/cicd.md) · [Roadmap](docs/roadmap/README.md) |
 
-## License
 
-Zyvo is source-available under the [Zyvo Source-Available Educational License](LICENSE). You may read, study and run unmodified copies for education. You may not modify, sell or use it commercially without written permission from the author. Portions adapted from Coolify stay under the Apache License 2.0.
 
-<p align="center">
-  <sub>Made by <a href="https://github.com/Akgithub2028/zyvo">Aayaann Kausar</a></sub>
-</p>
+

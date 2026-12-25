@@ -29,8 +29,8 @@ Run these commands from the checkout on each device, with a local Docker context
 ```sh
 npm ci --no-audit --no-fund
 npm run build --workspace @zyvo/cli
-docker compose --env-file zyvo.env.example pull postgres redis
-ZYVO_VERSION=source docker compose --env-file zyvo.env.example build api caddy
+docker compose --env-file infra/docker/zyvo.env.example pull postgres redis
+ZYVO_VERSION=source docker compose --env-file infra/docker/zyvo.env.example build api caddy
 node .github/e2e/start.mjs source --shell-only --cli
 ```
 

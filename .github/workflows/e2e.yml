@@ -90,7 +90,7 @@ jobs:
           else
             docker compose pull --quiet
           fi
-          docker image inspect "ghcr.io/${{ github.repository_owner }}/zyvo:$ZYVO_VERSION" \
+          docker image inspect "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/zyvo:$ZYVO_VERSION" \
             --format 'zyvo image: {{.Os}}/{{.Architecture}}' | tee /dev/stderr | grep -q "/${{ matrix.arch }}$"
           docker compose up -d --no-build
           for i in $(seq 1 100); do curl -fsS http://localhost/api/health && break; sleep 3; done
