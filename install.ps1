@@ -44,7 +44,7 @@ function Start-ZyvoDesktopAlerts {
 $saved = @{}
 Push-Location -LiteralPath $PSScriptRoot
 try {
-    foreach ($name in 'ZYVO_LOCAL_PORT','ZYVO_MODE','ZYVO_BASE_DOMAIN','ZYVO_HTTP_PORT','ZYVO_HTTPS_PORT','ZYVO_IMAGE','ZYVO_VERSION','ZYVO_JANITOR_INTERVAL_HOURS') {
+    foreach ($name in 'ZYVO_LOCAL_PORT','ZYVO_MODE','ZYVO_BASE_DOMAIN','ZYVO_HTTP_PORT','ZYVO_HTTPS_PORT','ZYVO_IMAGE','ZYVO_VERSION','ZYVO_JANITOR_INTERVAL_HOURS','ZYVO_BUILD_CONCURRENCY','ZYVO_BUILD_CPUS','ZYVO_BUILD_MEMORY_MB') {
         $saved[$name] = [Environment]::GetEnvironmentVariable($name)
         [Environment]::SetEnvironmentVariable($name, $null)
     }

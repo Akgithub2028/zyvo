@@ -25,7 +25,7 @@ while [ "$#" -gt 0 ]; do
 done
 
 # Compose normally gives the caller's environment precedence over --env-file.
-unset ZYVO_LOCAL_PORT ZYVO_MODE ZYVO_BASE_DOMAIN ZYVO_HTTP_PORT ZYVO_HTTPS_PORT ZYVO_IMAGE ZYVO_VERSION ZYVO_JANITOR_INTERVAL_HOURS
+unset ZYVO_LOCAL_PORT ZYVO_MODE ZYVO_BASE_DOMAIN ZYVO_HTTP_PORT ZYVO_HTTPS_PORT ZYVO_IMAGE ZYVO_VERSION ZYVO_JANITOR_INTERVAL_HOURS ZYVO_BUILD_CONCURRENCY ZYVO_BUILD_CPUS ZYVO_BUILD_MEMORY_MB
 compose() { docker compose -f compose.yaml --env-file "$settings" "$@"; }
 settings=zyvo.env
 control() {

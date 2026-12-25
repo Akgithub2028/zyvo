@@ -250,6 +250,12 @@ if grep -q '^ZYVO_MODE=' "$DIR/.env"; then
 else
   echo "ZYVO_MODE=${MODE}" >> "$DIR/.env"
 fi
+# Encrypts the credentials stored in Postgres. Installations from before encryption get it now.
+if ! grep -q '^ZYVO_SECRET_KEY=.' "$DIR/.env"; then
+  # The file may have been edited by hand and lack its last line break.
+  printf '\nZYVO_SECRET_KEY=%s\n' "$(random_hex 32)" >> "$DIR/.env"
+  info "Created the encryption key. Back up $DIR/.env together with the database"
+fi
 chown "$ZYVO_USER:$ZYVO_USER" "$DIR/.env"
 chmod 600 "$DIR/.env"
 API_KEY="$(env_value ZYVO_API_KEY)"
