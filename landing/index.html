@@ -16,8 +16,10 @@
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <link href="styles.css" rel="stylesheet"/>
+  <link href="motion.css" rel="stylesheet"/>
   <script defer="" src="script.js">
   </script>
+  <script defer src="motion.js"></script>
  </head>
  <body>
   <a class="skip" href="#main">
@@ -42,6 +44,9 @@
      <a href="#features">
       Features
      </a>
+     <a href="#demo">
+      Live demo
+     </a>
      <a href="#how-it-works">
       How it works
      </a>
@@ -63,6 +68,7 @@
    </nav>
   </header>
   <main id="main">
+   <div class="hero-backdrop" aria-hidden="true"><div class="hero-aura"></div><div class="hero-grid"></div></div>
    <section class="hero wrap" id="top">
     <div class="hero-copy">
      <div class="eyebrow">
@@ -74,7 +80,7 @@
       Ship on your
       <br class="desktop-break"/>
       own
-      <em>
+      <em class="hero-highlight">
        terms.
       </em>
      </h1>
@@ -103,8 +109,9 @@
      </div>
     </div>
     <div aria-label="Illustration of the Zyvo deployment dashboard" class="hero-visual">
-     <div class="visual-glow">
-     </div>
+     <div class="visual-glow"></div>
+     <div class="visual-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+     <div class="preview-tag"><span class="pulse"></span> Interactive preview</div>
      <div class="dashboard">
       <div class="window-bar">
        <div class="window-dots">
@@ -218,9 +225,7 @@
           <small>
            Deployments
           </small>
-          <strong>
-           24
-          </strong>
+          <strong id="preview-count">24</strong>
           <span class="green">
            ↑ 6 this week
           </span>
@@ -255,14 +260,8 @@
            studio-web.localhost
           </small>
          </div>
-         <span class="project-status">
-          <i>
-          </i>
-          Live
-         </span>
-         <span class="row-time">
-          2m ago
-         </span>
+         <span class="project-status" id="preview-status"><i></i><span>Live</span></span>
+         <span class="row-time" id="preview-time">Just now</span>
         </div>
         <div class="project-row">
          <span class="app-icon app-two">
@@ -334,26 +333,21 @@
         </div>
        </div>
       </div>
-     </div>
-     <div class="deploy-toast">
-      <div class="toast-icon">
-       ✓
+      <div class="preview-console" aria-label="Example deployment output">
+       <div class="preview-console-top"><span class="preview-console-label"><span aria-hidden="true">›_</span> Deployment log</span><span id="preview-console-stage">Ready</span></div>
+       <div class="preview-console-line"><span class="console-prompt">❯</span><span id="preview-console-text">Deployment ready at studio-web.localhost</span><span class="terminal-cursor" aria-hidden="true"></span></div>
+       <div class="preview-progress" aria-hidden="true"><i></i></div>
       </div>
+     </div>
+     <div class="deploy-toast" id="preview-toast">
+      <div class="toast-icon" id="preview-toast-icon">✓</div>
       <div>
-       <b>
-        Deployment ready
-       </b>
-       <small>
-        studio-web is now live
-       </small>
+       <b id="preview-toast-title">Deployment ready</b>
+       <small id="preview-toast-detail">studio-web is now live</small>
       </div>
-      <span>
-       Just now
-      </span>
+      <span>Demo</span>
      </div>
-     <div class="visual-caption">
-      Product preview · example workspace
-     </div>
+     <div class="visual-caption"><span>Product preview · example workspace</span><button class="motion-toggle" data-motion-toggle type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Pause motion</button></div>
     </div>
    </section>
    <section aria-label="Supported technologies" class="stack-strip">
@@ -361,7 +355,7 @@
      <p>
       Works with the tools you already use
      </p>
-     <div class="stack-items">
+     <div class="stack-marquee"><div class="stack-track"><div class="stack-items">
       <span>
        <b class="stack-mark">
         ◈
@@ -398,11 +392,53 @@
        </b>
        Redis
       </span>
+     </div></div></div>
+    </div>
+   </section>
+   <section class="section wrap" id="demo">
+    <div class="section-heading demo-heading" data-reveal>
+     <div><div class="eyebrow orange">SEE ZYVO IN ACTION</div><h2>Push code. <span>Go live.</span></h2></div>
+     <p>Follow a release through the build pipeline. Every stage is connected, from your first push to a healthy application.</p>
+    </div>
+    <div class="demo-stage" id="deployment-demo" data-reveal>
+     <div class="demo-ambient" aria-hidden="true"></div>
+     <div class="demo-sidebar">
+      <div class="demo-project"><span class="demo-project-icon">Z</span><div><strong>studio-web</strong><small>main · example deployment</small></div></div>
+      <ol class="demo-steps" aria-label="Deployment stages">
+       <li><button class="demo-step" type="button" data-stage="0" aria-pressed="false"><span class="demo-step-dot">↗</span><span><strong>Git push</strong><small>Detect a new revision</small></span><span class="step-indicator" aria-hidden="true"></span></button></li>
+       <li><button class="demo-step" type="button" data-stage="1" aria-pressed="false"><span class="demo-step-dot">▦</span><span><strong>Build</strong><small>Prepare the app image</small></span><span class="step-indicator" aria-hidden="true"></span></button></li>
+       <li><button class="demo-step" type="button" data-stage="2" aria-pressed="false"><span class="demo-step-dot">◎</span><span><strong>Health check</strong><small>Wait for a healthy app</small></span><span class="step-indicator" aria-hidden="true"></span></button></li>
+       <li><button class="demo-step" type="button" data-stage="3" aria-pressed="true"><span class="demo-step-dot">✓</span><span><strong>Live</strong><small>Route traffic to the release</small></span><span class="step-indicator" aria-hidden="true"></span></button></li>
+      </ol>
+      <div class="demo-controls"><button type="button" class="demo-replay" id="demo-replay"><span aria-hidden="true">↻</span> Replay demo</button><button class="motion-toggle" data-motion-toggle type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Pause motion</button></div>
+     </div>
+     <div class="demo-main">
+      <div class="demo-terminal">
+       <div class="demo-terminal-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>zyvo / deployment.log</span><span class="demo-live" id="demo-live"><i></i> Live</span></div>
+       <div class="demo-terminal-content" aria-label="Example release log">
+        <div class="demo-command"><span class="console-prompt">❯</span> <code id="demo-command">git push origin main</code><span class="terminal-cursor" aria-hidden="true"></span></div>
+        <div class="demo-log"><span class="log-time">00:00</span><span class="log-info">Receiving new revision</span></div>
+        <div class="demo-log"><span class="log-time">00:02</span><span>Cloning repository · main</span><span class="log-check">✓</span></div>
+        <div class="demo-log"><span class="log-time">00:04</span><span>Building application image</span><span class="log-check">✓</span></div>
+        <div class="demo-log"><span class="log-time">00:06</span><span>Starting new container</span><span class="log-check">✓</span></div>
+        <div class="demo-log"><span class="log-time">00:08</span><span>Health check passed</span><span class="log-check">✓</span></div>
+        <div class="demo-log"><span class="log-time">00:10</span><span>Switching traffic to new release</span><span class="log-check">✓</span></div>
+        <div class="demo-log demo-success"><span class="log-time">00:11</span><span>Deployment ready · studio-web.localhost</span><span class="log-check">✓</span></div>
+       </div>
+       <div class="demo-terminal-footer"><div class="demo-progress-label"><span id="demo-progress-label">Deployment ready</span><strong id="demo-percent">100%</strong></div><div class="demo-progress-track" aria-hidden="true"><i></i></div></div>
+      </div>
+      <div class="demo-route" aria-label="Example deployment route">
+       <div class="route-node" data-route="0"><span aria-hidden="true">↗</span><div><strong>Source</strong><small>Git repository</small></div></div>
+       <div class="route-connector" aria-hidden="true"><i></i></div>
+       <div class="route-node" data-route="1"><span aria-hidden="true">▦</span><div><strong>Worker</strong><small>Build &amp; check</small></div></div>
+       <div class="route-connector" aria-hidden="true"><i></i></div>
+       <div class="route-node" data-route="3"><span aria-hidden="true">✓</span><div><strong>Live app</strong><small>Healthy release</small></div></div>
+      </div>
      </div>
     </div>
    </section>
    <section class="section wrap" id="features">
-    <div class="section-heading">
+    <div class="section-heading" data-reveal>
      <div>
       <div class="eyebrow orange">
        EVERYTHING YOU NEED
@@ -418,7 +454,7 @@
      </p>
     </div>
     <div class="feature-grid">
-     <article class="feature feature-wide">
+     <article class="feature feature-wide" data-reveal>
       <div class="feature-copy">
        <span class="feature-icon">
         ⌘
@@ -455,7 +491,7 @@
        </div>
       </div>
      </article>
-     <article class="feature">
+     <article class="feature" data-reveal>
       <span class="feature-icon">
        ▤
       </span>
@@ -480,7 +516,7 @@
        </span>
       </div>
      </article>
-     <article class="feature">
+     <article class="feature" data-reveal>
       <span class="feature-icon">
        ◎
       </span>
@@ -500,7 +536,7 @@
        </span>
       </div>
      </article>
-     <article class="feature">
+     <article class="feature" data-reveal>
       <span class="feature-icon">
        ↶
       </span>
@@ -529,7 +565,7 @@
        </span>
       </div>
      </article>
-     <article class="feature">
+     <article class="feature" data-reveal>
       <span class="feature-icon">
        ◫
       </span>
@@ -556,7 +592,7 @@
    </section>
    <section class="how-section" id="how-it-works">
     <div class="wrap section how-inner">
-     <div class="section-heading">
+     <div class="section-heading" data-reveal>
       <div>
        <div class="eyebrow orange">
         HOW IT WORKS
@@ -570,7 +606,7 @@
       </p>
      </div>
      <div class="steps">
-      <article>
+      <article data-reveal>
        <span class="step-no">
         01
        </span>
@@ -584,7 +620,7 @@
         Installation guide →
        </a>
       </article>
-      <article>
+      <article data-reveal>
        <span class="step-no">
         02
        </span>
@@ -598,7 +634,7 @@
         GitHub integration →
        </a>
       </article>
-      <article>
+      <article data-reveal>
        <span class="step-no">
         03
        </span>
@@ -616,7 +652,7 @@
     </div>
    </section>
    <section class="section wrap" id="get-started">
-    <div class="quickstart">
+    <div class="quickstart" data-reveal>
      <div class="quick-copy">
       <div class="eyebrow">
        <span class="pulse">
@@ -646,9 +682,7 @@
         <i>
         </i>
        </div>
-       <span>
-        Quickstart
-       </span>
+       <span>Quickstart</span><span class="quick-terminal-ready"><span class="pulse"></span> Ready</span>
       </div>
       <div aria-label="Operating system" class="terminal-tabs" role="tablist">
        <button aria-controls="install-panel" aria-selected="true" data-os="unix" id="unix-tab" role="tab">
