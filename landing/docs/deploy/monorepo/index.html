@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Deploy one service from a monorepo | Zyvo Docs</title>
+  <meta name="description" content="Create one Zyvo project per independently buildable folder. Each project gets its own URL, variables, build commands and release history.">
+  <meta property="og:title" content="Deploy one service from a monorepo | Zyvo Docs">
+  <meta property="og:description" content="Create one Zyvo project per independently buildable folder. Each project gets its own URL, variables, build commands and release history.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/" aria-current="page">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Deploy</span><span aria-hidden="true">/</span><span>Monorepos</span></div>
+      <article class="doc-content"><h1 id="deploy-one-service-from-a-monorepo">Deploy one service from a monorepo</h1>
+<p>Create one Zyvo project per independently buildable folder. Each project gets its own URL, variables, build commands and release history.</p>
+<h2 id="from-git">From Git</h2>
+<ol>
+<li>Open <strong>New project</strong>, pick the repository and branch, and choose a unique slug for the service.</li>
+<li>Enter the <strong>Root directory</strong> relative to the checkout, for example <code>apps/api</code>. Use forward slashes and match the spelling and case in Git. Leave the field blank for the repository root.</li>
+<li>Choose the deployment mode and create the project. Set the port and variables, then deploy. Check the root directory in the build log.</li>
+<li>Repeat with the same repository and a different slug for <code>apps/web</code>. You can change a project's root under <strong>Configuration → General</strong>.</li>
+</ol>
+<p>The selected directory is the build context for Docker, generated builds, static sites and Compose. Its manifest, Dockerfile, lockfile and assets must be inside that directory. Parent folders and sibling packages are outside the context. If a workspace needs a shared root lockfile or sibling source, leave the root blank and use a repository Dockerfile or workspace build commands.</p>
+<h2 id="from-a-local-checkout">From a local checkout</h2>
+<p><a href="/docs/deploy/cli/">Sign in with the CLI</a> and run these commands at the Git root.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>zyvo deploy apps/api --mode server --port 3000 --slug store-api
+zyvo deploy apps/web --mode static --slug store-web
+</code></pre></div>
+<p>The first deploy detects each Git subfolder, sets the project root and stores its link inside that subfolder. Only files from the selected folder are uploaded, with their repository prefix preserved. Repeat from the same folder or pass the same folder argument. A linked folder keeps its existing project settings. For older links without a root, set the directory in General before switching to Git.</p>
+<h2 id="what-triggers-a-build">What triggers a build</h2>
+<p>On a <a href="/docs/deploy/github/">GitHub push</a>, additions, edits and deletions under the root trigger a build. For example, changing <code>apps/api/index.ts</code> leaves <code>apps/web</code> alone. To trigger an API rebuild for a version file too, enter <code>release/version.txt</code> under <strong>Additional paths to watch</strong>. Enter one exact file or directory per line, relative to the Git root. These paths control triggers only.</p>
+<p>Zyvo builds conservatively for force pushes, new branches and missing or incomplete file lists. Manual deploys always run. A project with a blank root watches the entire repository.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/deploy/compose/"><span>← Previous</span><strong>Docker Compose apps</strong></a><a class="page-next" href="/docs/deploy/builds/"><span>→ Next</span><strong>Builds and rollbacks</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/deploy/monorepo.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#from-git">From Git</a></li><li class="toc-h2"><a href="#from-a-local-checkout">From a local checkout</a></li><li class="toc-h2"><a href="#what-triggers-a-build">What triggers a build</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

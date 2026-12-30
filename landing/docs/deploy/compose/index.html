@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Docker Compose projects and one-click apps | Zyvo Docs</title>
+  <meta name="description" content="To install WordPress, n8n, Plausible Analytics or Uptime Kuma, open New project → One-click apps, choose the app, review the slug and server, and click Deploy. ">
+  <meta property="og:title" content="Docker Compose projects and one-click apps | Zyvo Docs">
+  <meta property="og:description" content="To install WordPress, n8n, Plausible Analytics or Uptime Kuma, open New project → One-click apps, choose the app, review the slug and server, and click Deploy. ">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/" aria-current="page">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Deploy</span><span aria-hidden="true">/</span><span>Docker Compose apps</span></div>
+      <article class="doc-content"><h1 id="docker-compose-projects-and-one-click-apps">Docker Compose projects and one-click apps</h1>
+<p>To install <strong>WordPress</strong>, <strong>n8n</strong>, <strong>Plausible Analytics</strong> or <strong>Uptime Kuma</strong>, open <strong>New project → One-click apps</strong>,
+choose the app, review the slug and server, and click <strong>Deploy</strong>. Open the app as soon as it goes live and
+claim the first administrator account. Until setup is complete, anyone who can reach the URL may be able to
+claim it. Use a trusted network for initial setup. Uptime Kuma asks you to choose a database on first use.</p>
+<p>Zyvo creates stable credentials per project and persistent Docker volumes. WordPress includes MariaDB.
+Plausible includes PostgreSQL and ClickHouse and requests 3072 MB and two CPU cores, above the default
+non-admin account limits. n8n and Plausible use the project's default URL for links.</p>
+<h2 id="deploy-your-own-stack">Deploy your own stack</h2>
+<p>Choose <strong>Docker Compose</strong> as the deployment mode for a Git project. Put <code>compose.yaml</code>, <code>compose.yml</code>,
+<code>docker-compose.yaml</code> or <code>docker-compose.yml</code> at the repository root. Zyvo uses the first match in that order.
+For a local folder, <a href="/docs/deploy/cli/">sign in to the CLI</a> and use <code>zyvo deploy --mode compose</code> on the first upload. A project with a Dockerfile
+for its web server and a private Redis service can use this file.</p>
+<div class="code-block"><div class="code-toolbar"><span>yaml</span><button type="button" class="copy-code">Copy</button></div><pre><code>services:
+  web:
+    build: .
+    ports: [&quot;8080:3000&quot;]
+    environment:
+      REDIS_URL: redis://cache:6379
+    depends_on: [cache]
+  cache:
+    image: redis:7-alpine
+    volumes: [cache-data:/data]
+volumes:
+  cache-data:
+</code></pre></div>
+<p>The proxy serves one service at the project URL. Zyvo looks for a single service named <code>web</code>, <code>app</code>,
+<code>frontend</code>, <code>proxy</code> or <code>nginx</code>, then a single service with TCP ports, then a single-service stack.
+It uses the first TCP target in <code>ports</code> or <code>expose</code>. In the example, the web server should listen on
+<code>0.0.0.0:3000</code>. Zyvo ignores the requested host port 8080 and manages routing to the container. To override
+detection, set <strong>Public service</strong> and <strong>Container port</strong> in <strong>Configuration → General</strong>, or use
+<code>zyvo deploy --mode compose --service web --port 3000</code>. Other services are reachable by name within
+the stack. Select a service in <strong>Runtime Logs</strong> to see its output. Metrics cover the public container.</p>
+<p>Zyvo supports up to 16 long-running services and splits the project's CPU, memory and process limits
+evenly. Use images or local Dockerfile builds (<code>build</code> with a directory or <code>context</code> and <code>dockerfile</code>),
+<code>command</code>, <code>entrypoint</code>, <code>environment</code>, <code>depends_on</code>, <code>healthcheck</code>, <code>working_dir</code>, <code>user</code>, <code>init</code>, <code>read_only</code>
+and short named-volume mounts. Zyvo sets the restart policy to <code>unless-stopped</code>. Host bind mounts,
+external volumes, custom networks, privileged options, includes and <code>env_file</code> are unsupported.
+Set variables in the dashboard. The public service receives project variables and linked database URLs.
+Service <code>environment</code> entries take precedence. Use <code>${NAME}</code> or <code>${NAME:-default}</code> in environment values
+and commands to pass project variables to other services. Zyvo does not load a repository's <code>.env</code>.</p>
+<p>Zyvo builds and pulls images before starting the replacement. When the new stack uses named volumes,
+Zyvo stops the previous stack first to avoid concurrent writes. The local proxy holds new requests
+for up to 120 seconds while the new services start. On SSH servers, Caddy retries connections to a
+stable Docker alias for stateful releases using the same public port. The replacement gets that
+alias after passing its readiness check. This can add latency. Clients with shorter timeouts may
+disconnect, and existing connections, including WebSockets, can close during the switch.</p>
+<p>A failed startup restarts the previous containers, but cannot undo data changes or database migrations. To go back to
+older code, redeploy that source. The single-image rollback action is unavailable for Compose.
+Back up your data separately. <strong>Deleting the project permanently removes its named volumes.</strong></p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/deploy/static/"><span>← Previous</span><strong>Static sites</strong></a><a class="page-next" href="/docs/deploy/monorepo/"><span>→ Next</span><strong>Monorepos</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/deploy/compose.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#deploy-your-own-stack">Deploy your own stack</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

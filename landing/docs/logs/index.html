@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Logs and hardware usage | Zyvo Docs</title>
+  <meta name="description" content="Open a project and choose Logs. Developers, project admins and owners can read project logs. Viewers can see metrics and deployment status. Server logs and hard">
+  <meta property="og:title" content="Logs and hardware usage | Zyvo Docs">
+  <meta property="og:description" content="Open a project and choose Logs. Developers, project admins and owners can read project logs. Viewers can see metrics and deployment status. Server logs and hard">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/" aria-current="page">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Manage</span><span aria-hidden="true">/</span><span>Logs and metrics</span></div>
+      <article class="doc-content"><h1 id="logs-and-hardware-usage">Logs and hardware usage</h1>
+<p>Open a project and choose <strong>Logs</strong>. Developers, project admins and owners can read project logs. Viewers can see metrics and deployment status. Server logs and hardware readings require a Zyvo server administrator account.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What you can inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build</td>
+<td>Choose a release or follow the newest one. Installation and compilation appear when Zyvo runs those steps. A prebuilt upload shows unpacking and publication. A tilde marks the estimated time for older entries that only have a build start time.</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Follow stdout and stderr from the active Docker container. Choose a service for a Compose app. Static sites have no application process.</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>See request method, path, HTTP status and elapsed milliseconds for resolved project routes. A disconnected client is shown as 499.</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Administrators can read selected events from the local Zyvo services, Caddy and Docker on a native VPS. Compose installations read the platform containers, including Postgres and Redis.</td>
+</tr>
+<tr>
+<td>Proxy</td>
+<td>See project routing decisions and TLS approvals. Administrators also see host-wide Caddy certificate and proxy events. An approval is separate from successful certificate issuance.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the arrow keys, Home and End to move between tabs, then Enter or Space to activate one. Ctrl+F or Cmd+F focuses the search field. Pause disconnects the stream. Resume reloads the recent buffer. Follow keeps the newest line visible. You can hide timestamps, wrap long lines, expand to fullscreen and filter by severity, source or status. Copy and download include all matching entries in memory with UTC timestamps, even when the visible line count is smaller.</p>
+<h2 id="storage-and-access">Storage and access</h2>
+<p>Access and routing events are scoped to the project ID. Redis keeps about 500 recent events per stream and expires each stream after 24 hours without writes. Collection starts when the updated proxy runs. The viewer keeps up to 2,000 recent runtime or request entries while connected. Runtime resumes with up to 500 lines from Docker. Traffic routed directly by an SSH deployment server bypasses the main Zyvo proxy.</p>
+<p>Zyvo excludes query strings, request headers and client addresses from Access. Avoid putting secrets in URL paths, build output or app logs. Treat downloads as sensitive. Server events are filtered before they appear in the dashboard. To inspect full service diagnostics, use the host journal over SSH.</p>
+<h2 id="native-vps">Native VPS</h2>
+<p>The Linux installer enables <code>zyvo-journal.service</code> alongside the API. It reads only the selected units, converts recognized events into summaries, and writes a rolling snapshot under <code>/run/zyvo-journal</code>. The API user does not need journal access. For a manual installation with Node 24 and the standard zyvo group, run these commands as root from the checkout.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>install -d -m 755 /usr/local/lib/zyvo-journal
+install -m 644 infra/journal.mjs apps/api/src/service-events.ts /usr/local/lib/zyvo-journal/
+install -m 644 infra/zyvo-journal.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now zyvo-journal
+systemctl status zyvo-journal --no-pager
+</code></pre></div>
+<h2 id="metrics">Metrics</h2>
+<p>Open <strong>Servers</strong> or a local project's <strong>Metrics</strong> page to see host CPU usage, per-core readings, RAM, swap, disk, load averages and uptime. Zyvo samples about every five seconds and plots the last five minutes while the page stays open. Compose reports the environment visible to the API, which can be the Docker VM. Disk usage is for the filesystem holding the Zyvo installation.</p>
+<p>Project container measurements come from Docker. CPU can exceed 100% when an app uses several logical CPUs. The process and thread count includes every task inside the measured container. It does not identify individual PM2 workers. A static site uses the shared proxy and has separate request metrics.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/accounts/"><span>← Previous</span><strong>Accounts and teams</strong></a><a class="page-next" href="/docs/troubleshooting/"><span>→ Next</span><strong>Troubleshooting</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/logs.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#storage-and-access">Storage and access</a></li><li class="toc-h2"><a href="#native-vps">Native VPS</a></li><li class="toc-h2"><a href="#metrics">Metrics</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

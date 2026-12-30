@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Zyvo documentation | Zyvo Docs</title>
+  <meta name="description" content="Deploy from Git or your terminal, manage your databases, and host your applications on infrastructure you control. Zyvo brings builds, releases, logs, domains, ">
+  <meta property="og:title" content="Zyvo documentation | Zyvo Docs">
+  <meta property="og:description" content="Deploy from Git or your terminal, manage your databases, and host your applications on infrastructure you control. Zyvo brings builds, releases, logs, domains, ">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/" aria-current="page">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Getting started</span><span aria-hidden="true">/</span><span>Overview</span></div>
+      <article class="doc-content"><h1 id="zyvo-documentation">Zyvo documentation</h1>
+<p>Deploy from Git or your terminal, manage your databases, and host your applications on infrastructure you control. Zyvo brings builds, releases, logs, domains, and team access together on your own server.</p><div class="doc-cards"><a class="doc-card" href="/docs/compose/"><strong>Install Zyvo <span>↗</span></strong><p>Set up your instance on a laptop, server or VPS.</p></a><a class="doc-card" href="/docs/deploy/github/"><strong>Deploy from GitHub <span>↗</span></strong><p>Connect a repository and ship on every push.</p></a><a class="doc-card" href="/docs/deploy/cli/"><strong>Deploy with the CLI <span>↗</span></strong><p>Bring your local projects online from the terminal.</p></a><a class="doc-card" href="/docs/architecture/"><strong>Understand Zyvo <span>↗</span></strong><p>Explore the release lifecycle, routing and infrastructure.</p></a></div>
+<h2 id="get-started">Get started</h2>
+<p>Start with Docker running on your machine. Clone Zyvo and build the self-hosted instance from source.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>git clone https://github.com/Akgithub2028/zyvo.git
+cd zyvo
+sh install.sh --build
+</code></pre></div>
+<p>On Windows PowerShell, use <code>.\install.ps1 -Build</code> instead. Open <code>http://127.0.0.1:4080</code> on the Docker host and create your first admin account. Follow the <a href="/docs/compose/">installation guide</a> for requirements, setup keys, network settings, and updates.</p>
+<p>Zyvo runs on a laptop, home server, or VPS with Docker. The host needs Git, free ports 80, 443 and 4080, and enough memory for your applications and builds. For a small VPS, start with 2 vCPUs, 2 GB RAM and 30 GB of disk. Restrict deployment access to trusted users and repositories.</p>
+<h2 id="deploy-an-application">Deploy an application</h2>
+<p>From the dashboard, select <strong>New project</strong>, enter a Git repository URL, and select <strong>Deploy</strong> on the project page. Use the <a href="/docs/deploy/github/">GitHub integration</a> to deploy private repositories or build on every push. You can also <a href="/docs/deploy/cli/">deploy a folder with the CLI</a>.</p>
+<h2 id="choose-your-hosting-setup">Choose your hosting setup</h2>
+<ul>
+<li><a href="/docs/start/lan/">Local network</a> — serve an app to devices on the same network.</li>
+<li><a href="/docs/start/vps/">VPS with a domain</a> — run public applications with HTTPS.</li>
+<li><a href="/docs/start/share/">Temporary public link</a> — share a local app with someone outside your network.</li>
+<li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a> or <a href="/docs/start/funnel/">Tailscale Funnel</a> — publish from behind a router.</li>
+</ul>
+<h2 id="manage-your-infrastructure">Manage your infrastructure</h2>
+<p>Add <a href="/docs/domains/">custom domains</a>, provision <a href="/docs/databases/">databases and backups</a>, configure <a href="/docs/accounts/">team access</a>, and inspect <a href="/docs/logs/">logs and hardware usage</a>. The <a href="/docs/architecture/">architecture guide</a> explains the release lifecycle and how requests reach your apps.</p>
+<p>If something is not working, start with <a href="/docs/troubleshooting/">troubleshooting</a>.</p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-next" href="/docs/compose/"><span>→ Next</span><strong>Installation</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/index.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#get-started">Get started</a></li><li class="toc-h2"><a href="#deploy-an-application">Deploy an application</a></li><li class="toc-h2"><a href="#choose-your-hosting-setup">Choose your hosting setup</a></li><li class="toc-h2"><a href="#manage-your-infrastructure">Manage your infrastructure</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

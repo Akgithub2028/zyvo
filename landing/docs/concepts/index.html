@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Network modes, domains and projects | Zyvo Docs</title>
+  <meta name="description" content="The mode sets the URLs Zyvo generates. Funnel and temporary links provide additional addresses. Change mode and base domain through Compose settings.">
+  <meta property="og:title" content="Network modes, domains and projects | Zyvo Docs">
+  <meta property="og:description" content="The mode sets the URLs Zyvo generates. Funnel and temporary links provide additional addresses. Change mode and base domain through Compose settings.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/" aria-current="page">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Understand</span><span aria-hidden="true">/</span><span>Concepts</span></div>
+      <article class="doc-content"><h1 id="network-modes-domains-and-projects">Network modes, domains and projects</h1>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>How visitors connect</th>
+<th>What you need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/docs/start/lan/">LAN</a></td>
+<td>Plain HTTP to Caddy</td>
+<td>A reachable LAN port and DNS for app hosts. Compose defaults to <code>localhost</code>.</td>
+</tr>
+<tr>
+<td><a href="/docs/start/vps/">Public</a></td>
+<td>HTTPS to Caddy</td>
+<td>A public IP, DNS for the base domain and wildcard, TCP 80 and 443. The native Linux installer defaults to this mode.</td>
+</tr>
+<tr>
+<td><a href="/docs/start/cloudflare/">Tunnel</a></td>
+<td>HTTPS to Cloudflare, then HTTP from the connector to Caddy</td>
+<td>A Cloudflare domain and configured public hostnames. No inbound forwarding required.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The mode sets the URLs Zyvo generates. <a href="/docs/start/funnel/">Funnel</a> and <a href="/docs/start/share/">temporary links</a> provide additional addresses. Change mode and base domain through <a href="/docs/compose/#network-settings">Compose settings</a>.</p>
+<h2 id="what-gets-a-url">What gets a URL</h2>
+<ul>
+<li>The <strong>base domain</strong> hosts the dashboard. With <code>zyvo.example.com</code> as the base, an app with slug <code>shop</code> lives at <code>shop.zyvo.example.com</code>.</li>
+<li>A <a href="/docs/domains/">custom domain</a> such as <code>store.example.org</code> routes an additional hostname to one project. Configure DNS and complete any requested ownership check.</li>
+<li>A <strong>project</strong> holds a source, slug, deployment mode, variables, limits and release history. A <strong>deployment</strong> is one build attempt. The active deployment serves visitors until a replacement is ready.</li>
+<li>A <strong>server</strong> runs a project's workloads. The main server also hosts the dashboard and worker. An <a href="/docs/start/ssh/">SSH server</a> has its own app domain and Caddy. Choose placement at creation. CLI login selects the Zyvo dashboard that manages the projects.</li>
+</ul>
+<h2 id="sharing-a-docker-engine">Sharing a Docker engine</h2>
+<p>Zyvo labels managed resources by installation. The named Cloudflare connector has a fixed name, so only one install per engine can use it. The Compose stack also uses fixed network names, and all installations share one build container. Docker build cache cleanup is engine-wide.</p>
+<p>Images target amd64 and arm64. On a 64-bit Raspberry Pi, plan for at least 4 GB RAM and an SSD. Check that the project's base images support the target architecture.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/troubleshooting/"><span>← Previous</span><strong>Troubleshooting</strong></a><a class="page-next" href="/docs/architecture/"><span>→ Next</span><strong>Architecture</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/concepts.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#what-gets-a-url">What gets a URL</a></li><li class="toc-h2"><a href="#sharing-a-docker-engine">Sharing a Docker engine</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>GitHub: private repositories and push deployments | Zyvo Docs</title>
+  <meta name="description" content="An admin opens Settings → GitHub and clicks Create GitHub App (optionally for an organization). GitHub shows the app it is about to create; confirm it, and Zyvo">
+  <meta property="og:title" content="GitHub: private repositories and push deployments | Zyvo Docs">
+  <meta property="og:description" content="An admin opens Settings → GitHub and clicks Create GitHub App (optionally for an organization). GitHub shows the app it is about to create; confirm it, and Zyvo">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/" aria-current="page">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Deploy</span><span aria-hidden="true">/</span><span>GitHub integration</span></div>
+      <article class="doc-content"><h1 id="github-private-repositories-and-push-deployments">GitHub: private repositories and push deployments</h1>
+<p>An admin opens Settings → GitHub and clicks <strong>Create GitHub App</strong> (optionally for an organization). GitHub shows the app it is about to create; confirm it, and Zyvo stores its credentials. Then each account clicks <strong>Add GitHub account or organization</strong>, picks the repositories Zyvo may read, and comes back signed in. From then on New project lists those repositories, private ones included, and pushes to a project's branch trigger deployment according to its <a href="/docs/deploy/monorepo/">root and watch paths</a>. The app delivers pushes itself, so no webhook is set up per repository. Zyvo clones with a one-hour installation token sent as an HTTP header; it is never stored in a URL or on disk.</p>
+<p>GitHub must reach <code>https://&lt;base-domain&gt;/webhooks/github</code> for pushes to arrive. An account can only use installations it proved access to by signing in with GitHub. To add or remove repositories later, use <strong>Choose repositories</strong> next to the account. If you installed the app on GitHub directly, <strong>Sync from GitHub</strong> links it.</p>
+<h2 id="pull-request-previews">Pull request previews</h2>
+<p>In <strong>Configuration → Preview deployments</strong>, turn on <strong>Deploy pull requests</strong> for a GitHub project. This is off by default. The API also accepts <code>PATCH /projects/&lt;id&gt;/config</code> with <code>{&quot;previewsEnabled&quot;:true}</code>.</p>
+<p>New Zyvo GitHub Apps request <strong>Pull requests → Read and write</strong> and subscribe to <strong>Pull request</strong> events. For an existing app, edit its <strong>Permissions &amp; events</strong> on GitHub, select the same permission and event, save, and approve the permission change for the installation. The project owner needs to link that installation in Settings → GitHub. A manual repository webhook can also subscribe to <strong>Pull requests</strong> alongside pushes. Only GitHub App deliveries enable PR comments.</p>
+<p>Open a PR from the same repository into the project's configured branch, or push a new commit to an open PR. Zyvo checks out the exact head commit and gives the PR a project such as <code>pr-12-weather.&lt;base-domain&gt;</code>. Long or occupied names get a hash suffix. Check the preview URL and deployment logs under Preview deployments. The GitHub App posts a link once the preview is live. A failed update leaves the last successful version serving. A failed comment retries after five minutes.</p>
+<p>Only enable this for repositories with trusted contributors. Anyone who can push a branch there can run code on this server. Zyvo skips forks. Preview URLs have the same visibility as regular app URLs, including for private repositories. Use wildcard DNS and keep production cookies scoped to the production host. Previews share the host and app network. Each gets separate deployment history and Compose volumes, and counts toward the account's project limit. It starts with the parent's root directory, server, mode, port, Compose service, health check and resource limits. Zyvo omits production variables, linked databases, custom commands and custom domains. Keep build instructions in the repository.</p>
+<p>Closing or merging the PR, changing its target away from the tracked branch, turning previews off or deleting the parent schedules cleanup of the preview, including its volumes. Reopening the PR builds it again. Zyvo checks for cleanup every five seconds and retries if the server is unavailable.</p>
+<h2 id="without-the-github-app">Without the GitHub App</h2>
+<p>Public repositories deploy from their URL with no setup. For push deployments without the app, in each repository's Settings → Webhooks, add <code>https://&lt;base-domain&gt;/webhooks/github</code>. Choose <code>application/json</code>, enter the same <code>GITHUB_WEBHOOK_SECRET</code>, enable SSL verification, and select push events. Restart the API after changing its secret. Use this instance-wide secret only with repositories administered by the trusted platform operator.</p>
+<p>Push a commit to the configured branch. The dashboard shows the commit ID and build logs. Multiple projects can track the same repo and branch. Redelivering a GitHub delivery reuses its existing deployment per project. For a failed delivery (for example while Redis was unavailable), use GitHub's Redeliver action. Manual Deploy builds the current branch head.</p>
+<p>To verify the VM, open the project link after a successful build, check the certificate in the browser, and check GitHub's recent deliveries for HTTP 202 on a matching push. Service logs are available with <code>journalctl -u zyvo@api -u zyvo@worker -u zyvo@proxy -u caddy</code>.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/start/ssh/"><span>← Previous</span><strong>Multiple servers</strong></a><a class="page-next" href="/docs/deploy/cli/"><span>→ Next</span><strong>Deploy with the CLI</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/deploy/github.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#pull-request-previews">Pull request previews</a></li><li class="toc-h2"><a href="#without-the-github-app">Without the GitHub App</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

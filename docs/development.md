@@ -68,4 +68,15 @@ node .github/e2e/reachability.mjs funnel https://store.example.ts.net "Store tes
 
 Both checks require valid HTTPS, a direct HTTP 200 response containing the expected text and a Zyvo instance response from the tunnel origin on 8081. Caddy marks that response with `X-Zyvo-Ingress` when it sees Cloudflare's `Cf-Ray` or [Tailscale's public Funnel header](https://github.com/tailscale/tailscale/blob/v1.90.9/ipn/ipnlocal/serve.go#L825-L839). A private tailnet response alone fails this check. For Cloudflare both hostnames must reach the same Zyvo process and the dashboard health check must pass. Headers are diagnostic hints only. Confirm the named connector or device in the provider console as well.
 
+## Update the documentation website
+
+The Markdown guides in `docs/` are the source for the public documentation. Run the following from the repository root to regenerate the pages and search index.
+
+```sh
+python3 -m pip install -r scripts/docs-requirements.txt
+python3 scripts/build-docs.py
+```
+
+Commit the source guides and generated files under `landing/docs/` together. Vercel serves the static `landing/` directory, so new documentation is included in the next deployment.
+
 [Zyvo guides](../README.md)

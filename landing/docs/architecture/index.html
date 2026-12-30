@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Zyvo architecture | Zyvo Docs</title>
+  <meta name="description" content="The main server runs the dashboard, API, worker and proxy alongside PostgreSQL and Redis. Caddy is the front door. In Compose, Caddy publishes HTTP and HTTPS. A">
+  <meta property="og:title" content="Zyvo architecture | Zyvo Docs">
+  <meta property="og:description" content="The main server runs the dashboard, API, worker and proxy alongside PostgreSQL and Redis. Caddy is the front door. In Compose, Caddy publishes HTTP and HTTPS. A">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body" data-diagrams="true">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/" aria-current="page">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Understand</span><span aria-hidden="true">/</span><span>Architecture</span></div>
+      <article class="doc-content"><h1 id="zyvo-architecture">Zyvo architecture</h1>
+<p>The main server runs the dashboard, API, worker and proxy alongside PostgreSQL and Redis. Caddy is the front door. In <a href="/docs/compose/">Compose</a>, Caddy publishes HTTP and HTTPS. A second Caddy listener publishes a private dashboard on loopback. Only this listener adds the local signup proof. The API checks that proof, host and browser origin before granting keyless first signup. The API, proxy and worker watch the shared network settings volume for administrator changes. The API, proxy and worker use the host Docker engine to manage workloads.</p>
+<h2 id="how-a-request-reaches-an-app">How a request reaches an app</h2>
+<div class="diagram-block" data-diagram><pre><code>flowchart LR
+  Browser --&gt;|LAN HTTP or public HTTPS| Caddy
+  Browser --&gt;|HTTPS| Cloudflare --&gt; cloudflared
+  cloudflared --&gt;|8081| Caddy
+  Browser --&gt;|HTTPS| Funnel[Tailscale node per app or dashboard]
+  Funnel --&gt;|8081 app, 8082 dashboard| Caddy
+  Caddy --&gt;|base domain| Web[Dashboard files]
+  Caddy --&gt;|API and GitHub webhook| API[Fastify API]
+  Caddy --&gt;|app host| Proxy[Zyvo proxy]
+  Proxy --&gt;|route cache| Redis
+  Proxy --&gt;|cache miss| PG[(PostgreSQL)]
+  Proxy --&gt;|active target| App[App container or public stack service]
+  Proxy --&gt; Files[Static files]
+</code></pre></div>
+<ol>
+<li>In public mode Caddy terminates TLS. Its on-demand certificate check asks the API to approve app and custom hostnames. Cloudflare and Funnel terminate HTTPS upstream and forward HTTP on private origins.</li>
+<li>The dashboard host serves the web build. Caddy removes <code>/api</code> from API requests and passes <code>/webhooks/github</code> through unchanged. In LAN and tunnel modes an IPv4 address also opens the dashboard.</li>
+<li>For app hosts the proxy extracts a slug or looks up a verified domain, redirect or Funnel hostname. It checks Redis for the active route and falls back to the project's active deployment in PostgreSQL.</li>
+<li>The proxy forwards HTTP and WebSockets to the selected container, serves local static files directly, or wakes a sleeping serverless app. In Compose, the proxy reaches app containers by name on their owner's <a href="#networks">network</a>. The tunnel connectors reach Caddy on <code>zyvo-edge</code>.</li>
+</ol>
+<p>For a <a href="/docs/start/share/">temporary public link</a>, the API records the project in PostgreSQL and runs one quick tunnel per shared project. The connector sends the app's host header to Caddy on port 8081. Redeploys change the target behind the proxy. Zyvo reads the public URL from the current connector's startup logs and reconciles connectors after restarts and deletions.</p>
+<p>An <a href="/docs/start/ssh/">SSH server</a> runs its own Caddy and app containers. Its DNS points there. The main worker sends builds over SSH and updates the remote routes. Requests continue to reach the remote host independently of the main proxy.</p>
+<h2 id="networks">Networks</h2>
+<p>Containers on one Docker network can reach each other on every port. Zyvo therefore gives each owner a network of its own, named <code>zyvo-apps-&lt;install&gt;-&lt;owner&gt;</code>. The owner is the project's team, else its account, else the server itself for projects of the root key. Apps of one owner can use each other by container name. Apps of other owners cannot connect to them.</p>
+<ul>
+<li>Only the proxy joins every app network (on an SSH server, its Caddy). The API and worker join none. In Compose they check a new version from inside the proxy container.</li>
+<li>On a host install the proxy runs outside Docker, so each app publishes its web port on loopback. Docker still lets other containers reach a published port by IP address. That is the port the app serves to visitors anyway. All its other ports stay closed.</li>
+<li>A container joins its network when it starts. Apps from before this change share <code>zyvo-apps</code> until their next deployment, and databases until <strong>Restart database</strong>.</li>
+<li>The worker removes networks of owners who have nothing left. Docker's default address ranges allow about 30 networks, and each running Compose stack uses one as well. If you need more, add <a href="https://docs.docker.com/engine/network/#automatic-subnet-allocation"><code>default-address-pools</code></a> to Docker's <code>daemon.json</code>.</li>
+</ul>
+<h2 id="secrets">Secrets</h2>
+<p>PostgreSQL holds environment variables, database passwords, SSH keys, S3 keys, the GitHub App's credentials and tunnel tokens. Zyvo encrypts them with AES-256-GCM. The key, <code>ZYVO_SECRET_KEY</code>, stays outside the database: in the <code>secrets</code> volume with Compose, in <code>/srv/zyvo/.env</code> on a host install. A copy of the database alone does not reveal them. Someone with access to the server can read both.</p>
+<ul>
+<li><a href="/docs/compose/#backups">Back up the key</a> along with the database. Without it the encrypted values are lost, and Zyvo refuses to start with a missing or different key.</li>
+<li>An update creates the key, and the worker encrypts existing values a minute after it starts. Older versions cannot read them, so restore a database dump from before the update if you need to go back.</li>
+<li>Credentials written into a repository URL are not encrypted. Use the <a href="/docs/deploy/github/">GitHub App</a> for private repositories.</li>
+<li>Without a key, as in local development, values are stored as plain text and the worker says so in its log.</li>
+</ul>
+<h2 id="how-a-release-goes-live">How a release goes live</h2>
+<div class="diagram-block" data-diagram><pre><code>sequenceDiagram
+  participant Source as CLI or GitHub
+  participant API
+  participant PG as PostgreSQL
+  participant R as Redis
+  participant W as Worker
+  participant D as Docker
+  Source-&gt;&gt;API: Upload archive or deliver signed push
+  API-&gt;&gt;PG: Record queued deployment
+  API-&gt;&gt;R: Enqueue deployment ID
+  R-&gt;&gt;W: Deliver stream job
+  W-&gt;&gt;PG: Claim build and read project settings
+  W-&gt;&gt;W: Extract upload or clone selected commit
+  W-&gt;&gt;D: Build image and start candidate
+  W-&gt;&gt;D: Check port or HTTP health path
+  alt Ready
+    W-&gt;&gt;PG: Lock project and set active deployment
+    W-&gt;&gt;R: Publish local route
+    W-&gt;&gt;PG: Commit activation
+    W-&gt;&gt;D: Retire previous container
+  else Build or readiness failed
+    W-&gt;&gt;PG: Record failure and logs
+  end
+</code></pre></div>
+<p>The diagram follows a local server project. The worker chooses a repository Dockerfile, a generated Node/Bun image or Railpack. It combines project variables and linked database URLs. A readiness check requires a TCP connection or HTTP 2xx/3xx at the configured path. Activation rechecks cancellation and removes a newly published cache entry if the transaction fails.</p>
+<p>Local static deployments publish a directory containing <code>index.html</code>. A <a href="/docs/deploy/compose/">Compose stack</a> exposes one service and may need to stop the old stack before mounting shared volumes. The worker tries to restart that stack if startup fails. Data migrations can outlive a failed deployment.</p>
+<p>See <a href="/docs/deploy/builds/">build behavior</a> for timeouts, cancellation, image retention and recovery.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/concepts/"><span>← Previous</span><strong>Concepts</strong></a><a class="page-next" href="/docs/development/"><span>→ Next</span><strong>Local development</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/architecture.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#how-a-request-reaches-an-app">How a request reaches an app</a></li><li class="toc-h2"><a href="#networks">Networks</a></li><li class="toc-h2"><a href="#secrets">Secrets</a></li><li class="toc-h2"><a href="#how-a-release-goes-live">How a release goes live</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

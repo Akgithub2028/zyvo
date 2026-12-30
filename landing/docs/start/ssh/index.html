@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Deploying to several servers over SSH | Zyvo Docs</title>
+  <meta name="description" content="Start with a VPS and domain. An admin can manage several Linux Docker hosts from Servers. Only the main machine runs the dashboard, API, worker, Postgres and Re">
+  <meta property="og:title" content="Deploying to several servers over SSH | Zyvo Docs">
+  <meta property="og:description" content="Start with a VPS and domain. An admin can manage several Linux Docker hosts from Servers. Only the main machine runs the dashboard, API, worker, Postgres and Re">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/" aria-current="page">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Getting started</span><span aria-hidden="true">/</span><span>Multiple servers</span></div>
+      <article class="doc-content"><h1 id="deploying-to-several-servers-over-ssh">Deploying to several servers over SSH</h1>
+<p>Start with a <a href="/docs/start/vps/">VPS and domain</a>. An admin can manage several Linux Docker hosts from <strong>Servers</strong>. Only the main machine runs the
+dashboard, API, worker, Postgres and Redis. Each remote host runs its own apps and Caddy proxy.
+Apps keep serving if the dashboard or the SSH connection goes down.</p>
+<ol>
+<li>
+<p>Install Docker Engine and its CLI on the remote machine. From a trusted console on that machine,
+run the following as the intended SSH account. Docker access gives the account control of the host.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>docker version
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+</code></pre></div>
+<p>Confirm Docker reports the server version without sudo. Copy the field beginning with <code>SHA256:</code>.</p>
+</li>
+<li>
+<p>In <strong>Servers → Add server</strong>, enter the SSH address, user, port, fingerprint and an app domain
+such as <code>east.example.com</code>. For public HTTPS, point <code>*.east.example.com</code> to this machine
+and make TCP ports 80 and 443 available to Caddy. For a private LAN, choose HTTP, select a
+free port and configure local DNS. Both the API and worker need SSH access.</p>
+</li>
+<li>
+<p>Click <strong>Generate SSH key</strong>. Append the public key as one line in that account's
+<code>~/.ssh/authorized_keys</code>. The private key stays in Zyvo's database, <a href="/docs/architecture/#secrets">encrypted</a>. <strong>Check server</strong> verifies the SSH host key,
+checks Docker, creates the app network and starts Caddy. After a successful check, Zyvo
+refreshes health, root disk usage and routes every minute.</p>
+</li>
+<li>
+<p>Choose <strong>New project → Deployment server</strong>. The API accepts the same selection as <code>serverId</code>
+in <code>POST /projects</code>. A project named <code>shop</code> with slug <code>shop</code> will use <code>shop.east.example.com</code>.
+Point any custom domains to that same host. <strong>Check server</strong> applies domain changes immediately.</p>
+</li>
+</ol>
+<p>The worker prepares the checkout locally and sends the build context to Docker over SSH.
+Remote static sites use a small Caddy container. Traffic goes directly to the remote proxy.
+Container metrics and live logs are available from the dashboard. Request counters and latencies
+come from the local proxy and are unavailable for remote sites.</p>
+<p>Placement is fixed at creation so that rollback images stay with the project. Existing projects,
+serverless apps, managed databases, private links and tunnel integrations stay local.
+To remove a connected server, delete its projects first, then click <strong>Remove</strong>. This removes
+the managed proxy, retaining its certificate and configuration volumes. Revoke the public key
+in <code>authorized_keys</code> on the host.</p>
+<p>If the server is gone for good, Zyvo cannot clean it up. Deleting a project or removing the server
+then says so and offers to remove it from Zyvo only. Whatever still runs there keeps running. If the
+server answers again while it is still listed, the worker removes containers and stacks of deleted
+projects. It keeps the data volumes of Compose stacks.</p>
+<p>For an end-to-end check on an HTTP-only LAN test server, set <code>ZYVO_TEST_API</code> to the API base
+(for example <code>http://127.0.0.1:4000</code>), set <code>ZYVO_API_KEY</code> to an admin key and run
+<code>node .github/e2e/servers.mjs SERVER_NAME</code>. The check uses tar and curl, creates a temporary
+project, tests deployment failure and rollback, and deletes the project afterwards.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/start/funnel/"><span>← Previous</span><strong>Tailscale Funnel</strong></a><a class="page-next" href="/docs/deploy/github/"><span>→ Next</span><strong>GitHub integration</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/start/ssh.md">View source ↗</a></footer>
+    </main>
+    <aside></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

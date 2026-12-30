@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Custom domains | Zyvo Docs</title>
+  <meta name="description" content="A project can also be served at your own domains. In the dashboard, open the project&#x27;s Configuration → Domains, choose Add domain, enter the hostname (for examp">
+  <meta property="og:title" content="Custom domains | Zyvo Docs">
+  <meta property="og:description" content="A project can also be served at your own domains. In the dashboard, open the project&#x27;s Configuration → Domains, choose Add domain, enter the hostname (for examp">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/" aria-current="page">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Manage</span><span aria-hidden="true">/</span><span>Custom domains</span></div>
+      <article class="doc-content"><h1 id="custom-domains">Custom domains</h1>
+<p>A project can also be served at your own domains. In the dashboard, open the project's Configuration → Domains, choose <strong>Add domain</strong>, enter the hostname (for example <code>app.example.com</code>), then create the DNS record the page shows: an <code>A</code> (and <code>AAAA</code> if you use IPv6) record with the server's address, or, for a subdomain, a <code>CNAME</code> to <code>&lt;slug&gt;.&lt;base-domain&gt;</code>. The page shows whether the domain's DNS reaches the server yet. Caddy obtains the certificate on the first HTTPS visit, after the API confirms the domain belongs to a project. Ports 80 and 443 must be open. With Cloudflare, use &quot;DNS only&quot; until the certificate is issued. A hostname can belong to one project only; removing it stops serving it within a minute. Domains added by an account that is not an admin are not served until their owner proves control of the domain: the page shows a <code>TXT</code> record (<code>_zyvo.&lt;domain&gt;</code> with a <code>zyvo-verification=...</code> value) to create, and the domain goes live once Zyvo sees it. Several projects can wait on the same domain; the first to publish its record gets it. Domains added by an admin go live straight away, as do domains added before verification existed. Select <strong>Edit domain</strong> and enable <strong>Redirect the matching www or non-www address here</strong> to also answer on its <code>www</code> counterpart (or, for a <code>www.</code> domain, the bare domain) and send visitors to the domain itself with a permanent redirect that keeps the path. Create the same DNS record for that name too. The counterpart is covered by the domain's own ownership proof, and it gets its certificate once the domain is live. If the counterpart is added as a domain of its own, that domain is served instead of the redirect.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/deploy/builds/"><span>← Previous</span><strong>Builds and rollbacks</strong></a><a class="page-next" href="/docs/databases/"><span>→ Next</span><strong>Databases and backups</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/domains.md">View source ↗</a></footer>
+    </main>
+    <aside></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

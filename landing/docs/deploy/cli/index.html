@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Deploy from your computer | Zyvo Docs</title>
+  <meta name="description" content="Use Node.js 20 or newer. These commands assume a local LAN install on port 80. For a VPS use the HTTPS dashboard URL in both commands.">
+  <meta property="og:title" content="Deploy from your computer | Zyvo Docs">
+  <meta property="og:description" content="Use Node.js 20 or newer. These commands assume a local LAN install on port 80. For a VPS use the HTTPS dashboard URL in both commands.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/" aria-current="page">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Deploy</span><span aria-hidden="true">/</span><span>Deploy with the CLI</span></div>
+      <article class="doc-content"><h1 id="deploy-from-your-computer">Deploy from your computer</h1>
+<p>Use Node.js 20 or newer. These commands assume a local LAN install on port 80. For a VPS use the HTTPS dashboard URL in both commands.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>npm install -g http://127.0.0.1/zyvo-cli.tgz
+zyvo login --url http://127.0.0.1
+zyvo projects
+</code></pre></div>
+<p>From the Zyvo checkout on the Docker host, <code>zyvo status</code>, <code>zyvo pause</code>, <code>zyvo stop</code> and <code>zyvo start</code> call the <a href="/docs/compose/">Compose launchers</a>. They always manage the local installation regardless of the selected login profile. Use <code>zyvo pause</code> for an <a href="/docs/compose/#automatic-pause-warnings">automatic two-minute warning</a> before stopping local hosting, or <code>zyvo stop</code> for an immediate stop.</p>
+<p>Sign in with your email and password. The CLI saves credentials in <code>~/.zyvo/config.json</code>. An existing single login becomes the <code>default</code> profile. Logging in selects the new profile. Use different names to keep both logins.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>zyvo login --profile laptop --url http://127.0.0.1
+zyvo login --profile vps --url https://zyvo.example.com
+zyvo profiles
+zyvo use laptop
+</code></pre></div>
+<p>Commands that take a project slug use the selected profile. Folder uploads and variable commands use the folder's saved server even after you switch profiles. A missing or changed login stops deployment. Select the intended server and use <code>zyvo link &lt;slug&gt;</code> to change an association.</p>
+<p>After publishing an app, an admin can <a href="/docs/development/#verify-public-hostnames">verify its public route</a> with <code>zyvo verify cloudflare shop &quot;Shop home&quot;</code> or <code>zyvo verify funnel shop &quot;Shop home&quot;</code>. Replace the quoted text with something unique in the public home page HTML.</p>
+<h2 id="upload-a-folder">Upload a folder</h2>
+<p>From the folder containing the app, run the following.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>zyvo deploy
+</code></pre></div>
+<p>The first deployment creates a project named after the folder. It records the project ID, slug, profile and server URL in <code>.zyvo/project.json</code>. It asks before adding <code>.zyvo/</code> to <code>.gitignore</code> in a terminal. See <a href="/docs/deploy/monorepo/">monorepos</a> for subfolders. Run the same command after editing the app. To associate a different folder with an existing project, use <code>zyvo link &lt;slug&gt;</code> before deploying.</p>
+<ul>
+<li>The CLI picks static mode for a front-end build without a start script or a plain HTML site. A Dockerfile, a start script or a recognized language project file selects server mode. Use <code>--mode</code>, <code>--name</code>, <code>--slug</code> and <code>--port</code> to override defaults on the first upload.</li>
+<li>In Git it includes tracked files and untracked files allowed by <code>.gitignore</code>. It skips <code>node_modules</code>, <code>.git</code>, <code>.zyvo</code> and <code>.env</code> or <code>.env.*</code> files except <code>.env.example</code>. Git deployments still include committed files. Keep secrets outside the upload and add them in <strong>Configuration → Environment variables</strong>.</li>
+<li>Compressed uploads have a 100 MB default limit (<code>ZYVO_UPLOAD_MAX_MB</code>). The dashboard's <strong>Deploy</strong> button can rebuild the last upload.</li>
+</ul>
+<h2 id="import-variables">Import variables</h2>
+<p>Run these in a linked folder. Use HTTPS for remote servers. The CLI shows the destination and names before importing. Press Enter to decline or type <code>y</code> to merge. Matching keys are replaced. Other keys are kept.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>zyvo env push .env.production
+zyvo env list
+zyvo env set MAIL_TOKEN
+zyvo env unset OLD_TOKEN
+zyvo deploy
+</code></pre></div>
+<p>Without a file argument, <code>push</code> tries <code>.env.local</code> then <code>.env.production</code>. For scripts, <code>--yes</code> skips the prompt. Use <code>set NAME</code> for a hidden prompt. Passing <code>NAME=value</code> can leave the value in shell history. The CLI lists names only. A build warning lists missing keys from <code>.env.example</code>.</p>
+<p>In <strong>Configuration → Environment variables</strong>, open <strong>Paste a .env file</strong>, paste the block, import it and review before saving. Both importers accept comments, quoted values, multiline quotes and optional <code>export</code>. They do not execute commands or expand references. Redeploy after changes.</p>
+<h2 id="manage-a-deployment">Manage a deployment</h2>
+<p>Use <code>zyvo --help</code> for logs, metrics, redeploys and rollback. For a project called <code>shop</code>, the following commands show the <a href="/docs/domains/">custom domain</a> workflow. Check the DNS instructions after adding the hostname.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>zyvo domains add shop store.example.org --www
+zyvo domains list shop
+</code></pre></div>
+<p>Use <code>zyvo domains www shop store.example.org off</code> to disable the redirect and <code>zyvo domains remove shop store.example.org</code> to detach the domain. Reinstall the CLI from the dashboard URL after a server upgrade to get new commands.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/deploy/github/"><span>← Previous</span><strong>GitHub integration</strong></a><a class="page-next" href="/docs/deploy/node/"><span>→ Next</span><strong>Node.js and Next.js</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/deploy/cli.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#upload-a-folder">Upload a folder</a></li><li class="toc-h2"><a href="#import-variables">Import variables</a></li><li class="toc-h2"><a href="#manage-a-deployment">Manage a deployment</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

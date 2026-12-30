@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Zyvo v5 features | Zyvo Docs</title>
+  <meta name="description" content="Goal: make Zyvo easy. v4 proved that everything works: a laptop hosted a real Next.js site (websiteM), reachable over HTTPS from a phone on another network. Get">
+  <meta property="og:title" content="Zyvo v5 features | Zyvo Docs">
+  <meta property="og:description" content="Goal: make Zyvo easy. v4 proved that everything works: a laptop hosted a real Next.js site (websiteM), reachable over HTTPS from a phone on another network. Get">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/" aria-current="page">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Develop</span><span aria-hidden="true">/</span><span>Version 5</span></div>
+      <article class="doc-content"><h1 id="zyvo-v5-features">Zyvo v5 features</h1>
+<p>Goal: make Zyvo <strong>easy</strong>. v4 proved that everything works: a laptop hosted a real Next.js site
+(websiteM), reachable over HTTPS from a phone on another network. Getting there took too many
+manual steps: shell environment variables, <code>docker compose exec</code> for the setup key, a second CLI
+home folder, a hand-run <code>cloudflared</code> container. v5 removes those steps and documents the system.</p>
+<p>Status: ⬜ not started · 🟨 in progress · ✅ done</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Feature</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Documentation and architecture</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>2</td>
+<td>One-command start on a laptop or VPS</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>3</td>
+<td>First-run setup in the browser (no setup key hunting)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Public link without a domain (built-in quick tunnel)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CLI profiles for several servers</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Environment variables from <code>.env</code> files</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Root directory: deploy services from a monorepo subfolder</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Smaller images (Next.js standalone and others)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Finish v4's untested paths</td>
+<td>🟨</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Laptop hosting quality of life</td>
+<td>✅ Automatic countdown through Zyvo and Windows alerts for direct pauses</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Hardening: fairer builds, isolated owners, encrypted secrets, account recovery</td>
+<td>🟨</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="verification-on-2026-12-12">Verification on 2026-12-12</h2>
+<ul>
+<li>Both <a href="/docs/compose/">launchers</a> passed isolated Docker Desktop checks for setup, migration, restart,
+network reload, rollback and reset. Stop and start preserved an inactive app and left another
+installation's test container running. Chrome passed keyless local signup, the wizard, network edits
+and loss of connectivity followed by recovery. A forged local header and cross-origin signup were rejected.</li>
+<li>The <a href="/docs/development/">project tests</a> cover Git and upload roots, profile migration, variable
+imports, team permissions and network-disabled fixtures for quick links, named tunnel rotation and Funnel routing. The new quick-link controls
+still need a live Cloudflare smoke test. No user project was published during these checks.</li>
+<li>The bitAi backend built in Docker with its tsx start dependency intact. The CA-Portal frontend
+compiled with warnings locally and produced <code>build/index.html</code> in Docker after an npm connection
+reset and a retry using <code>--prefer-offline</code> in the test copy. Neither sample used production credentials.
+The websiteM standalone image served the home page and a CSS asset on a custom port.</li>
+<li>Windows monitoring and keep-awake modes ran with a test status receiver. No physical sleep,
+Docker Desktop restart, live named tunnel, tailnet, Mac or Raspberry Pi test was performed.</li>
+<li>The isolated Windows Docker Desktop test deployed a static app with the CLI and checked it through
+Caddy after a restart and domain change. It checked both tunnel origins using simulated headers.
+The network-disabled Funnel fixture also covered missing HTTPS or Funnel permissions and recovery.</li>
+<li>Edge showed the two-minute pause countdown across dashboard pages and cleared it on cancellation.
+API checks covered automatic expiry, access by signed-in users and admin-only controls.</li>
+<li>The Compose pause test cancelled one countdown, rejected a duplicate and waited the full two minutes
+before stopping an isolated installation. Its app came back on start. The Windows watcher detected
+a real container pause and recovery. Whole-Desktop pause and recovery used simulated status responses.</li>
+<li>The GCP VPS (hostname anonymized as <code>zyvo.example.com</code>) was running commit <code>73ffa35</code> in public mode. Its public
+API and local API returned the same instance ID. Both <code>website</code> and <code>weather</code> returned HTTP 200
+over public HTTPS with identical page content to their internal Caddy routes on 8081.
+Dashboard health passed on both 8081 and 8082. Neither tunnel provider was configured.
+This check made no deployment or routing changes.</li>
+</ul>
+<h2 id="what-happened-on-2026-12-12-the-starting-point-for-v5">What happened on 2026-12-12 (the starting point for v5)</h2>
+<ul>
+<li>The Compose stack ran from the published images (<code>zyvo</code> 754 MB, <code>zyvo-caddy</code> 92.5 MB) on Docker
+Desktop, Windows 11, in LAN mode with <code>192-168-170-71.sslip.io</code>.</li>
+<li><code>zyvo deploy</code> in <code>C:\app\websiteM</code> (Next.js 16, no Dockerfile) detected Node 24/npm and
+built the app in about 3 minutes. It was live at <code>http://websitem.192-168-170-71.sslip.io</code>.</li>
+<li>A real Cloudflare named tunnel token was saved through <code>PUT /admin/tunnel</code>, and Zyvo reported
+<code>connected</code>. Public hostnames were not added because there was no domain.</li>
+<li>A quick tunnel (<code>cloudflared --url http://caddy:8081 --http-host-header websitem.&lt;base&gt;</code>) gave
+<code>https://….trycloudflare.com</code>. It opened on a phone on another network.</li>
+</ul>
+<p>Friction seen, which the items below fix:</p>
+<ol>
+<li>The repo's <code>.env</code> belongs to the dev setup, so Compose mode and domain had to be passed as shell
+variables on every <code>docker compose up</code>.</li>
+<li>The setup key came from <code>docker compose exec api setup-key</code>.</li>
+<li>The CLI keeps one login in <code>~/.zyvo/config.json</code>. Logging in to the laptop would have replaced
+the VPS login.</li>
+<li><code>.env.local</code> is (rightly) not uploaded, so the contact form had no mail settings, and there is no quick way to
+import them.</li>
+<li>Without a domain, a public HTTPS link needed a hand-run <code>cloudflared</code> container.</li>
+<li>The websiteM image is 993 MB.</li>
+<li>Repos with several services in subfolders (<code>CA-Portal</code>, <code>bitAi</code>) cannot be deployed from Git.</li>
+<li>The tunnel token was pasted into a chat. Docs and UI should steer secrets to the dashboard only.</li>
+</ol>
+<h2 id="1-documentation-and-architecture">1. Documentation and architecture</h2>
+<ul>
+<li>[x] <a href="/docs/architecture/">Architecture</a> covers the components (API, worker, proxy, Caddy, Postgres, Redis,
+cloudflared/Tailscale nodes), how a request reaches an app, and how a deployment flows from
+upload or push to build, start, health check and traffic switch. Diagrams included.</li>
+<li>[x] Getting started by scenario, each a short page with copy-paste steps:
+laptop (LAN), laptop with a public link (no domain), laptop with own domain (Cloudflare),
+VPS with a domain, VPS plus extra servers over SSH.</li>
+<li>[x] Deployment guides for Node/Next.js, static sites, Python and Docker Compose stacks.</li>
+<li>[x] <a href="/docs/deploy/monorepo/">Monorepo guide</a>.</li>
+<li>[x] <a href="/docs/concepts/">Concepts</a> covers modes, base and custom domains, projects and servers.</li>
+<li>[x] <a href="/docs/troubleshooting/">Troubleshooting</a> covers build failures, DNS, tunnels and ports 80/443.</li>
+<li>[x] Split <code>infra/hosting.md</code> into these pages. Keep a short <a href="/docs/">README</a> that links to them.</li>
+</ul>
+<h2 id="2-one-command-start">2. One-command start</h2>
+<ul>
+<li>[x] <a href="/docs/compose/">Compose settings</a> in <code>zyvo.env</code> survive restarts independently of the dev <code>.env</code>.</li>
+<li>[x] One command per OS that starts or updates Zyvo and prints the dashboard URL
+(<code>install.ps1</code> / <code>install.sh</code> for Compose, not only for the WSL host install).</li>
+<li>[x] Change mode and base domain from the dashboard (Settings → Network) instead of env variables.</li>
+<li>[x] <code>stop</code> / <code>start</code> / <code>status</code> commands that cover the stack, app containers and tunnels together.</li>
+</ul>
+<h2 id="3-first-run-setup-in-the-browser">3. First-run setup in the browser</h2>
+<ul>
+<li>[x] On a fresh Compose install, localhost opens the <a href="/docs/compose/#first-admin">host-only dashboard</a>
+for first signup without a key on Docker Engine 28+. Remote devices and older engines need the key.</li>
+<li>[x] The setup key printed with a clear &quot;copy this&quot; line by the start command.</li>
+<li>[x] After setup, a short wizard: how visitors reach this machine (LAN / public link / domain).</li>
+</ul>
+<h2 id="4-public-link-without-a-domain">4. Public link without a domain</h2>
+<ul>
+<li>[x] &quot;Get a public link&quot; button per project. Zyvo runs a Cloudflare quick tunnel to Caddy with
+the project's host header, and shows the <code>trycloudflare.com</code> URL and its status.</li>
+<li>[x] The link survives redeploys. After a restart the new URL appears in the dashboard and CLI.</li>
+<li>[x] <code>zyvo share &lt;slug&gt;</code> in the CLI.</li>
+<li>[x] Clear labels: temporary URL, not for production, use Tailscale Funnel or a domain for a
+stable one.</li>
+</ul>
+<h2 id="5-cli-profiles">5. CLI profiles</h2>
+<ul>
+<li>[x] <code>zyvo login</code> stores several servers (<code>--profile laptop</code>, <code>--profile vps</code>); <code>zyvo use &lt;profile&gt;</code>.</li>
+<li>[x] <code>.zyvo/project.json</code> remembers its server, so <code>zyvo deploy</code> in a folder goes to the right one.</li>
+<li>[x] Add <code>.zyvo/</code> to <code>.gitignore</code> automatically on the first deploy (asks first).</li>
+</ul>
+<h2 id="6-environment-variables-from-env-files">6. Environment variables from <code>.env</code> files</h2>
+<ul>
+<li>[x] <code>zyvo env push [file]</code>: upload variables from <code>.env.local</code> / <code>.env.production</code> after showing
+the names (never the values) and asking.</li>
+<li>[x] <code>zyvo env list/set/unset</code>.</li>
+<li>[x] Dashboard: paste a whole <code>.env</code> block into Configuration → Variables.</li>
+<li>[x] Warn after a deploy when the project has a <code>.env.example</code> with names that are not set.</li>
+</ul>
+<h2 id="7-root-directory-monorepos">7. Root directory (monorepos)</h2>
+<ul>
+<li>[x] Per-project root directory (<code>apps/api</code>, <code>backend</code>, ...) for Git and upload builds.</li>
+<li>[x] Push deploys rebuild only the projects whose root directory changed (optional watch paths).</li>
+<li>[x] <code>zyvo deploy</code> from a subfolder of a Git repo sets the root directory itself.</li>
+<li>[x] Test with <code>C:\app\CA-Portal</code> and <code>C:\app\bitAi</code>.</li>
+</ul>
+<h2 id="8-smaller-images">8. Smaller images</h2>
+<ul>
+<li>[x] Next.js: use <code>output: &quot;standalone&quot;</code> when the app allows it, or copy only what <code>next start</code> needs.</li>
+<li>[x] Prune dev dependencies in generated Node images.</li>
+<li>[x] Show image size in the deployment log and dashboard.</li>
+<li>[x] Target: websiteM under 300 MB (267 MB, down from 993 MB).</li>
+</ul>
+<h2 id="9-finish-v4s-untested-paths">9. Finish v4's untested paths</h2>
+<ul>
+<li>[x] Offline connector tests and <a href="/docs/development/#verify-public-hostnames">public HTTPS checks</a>.
+<code>zyvo verify cloudflare</code> and <code>zyvo verify funnel</code> check the connector, ingress, server and app.</li>
+<li>[x] <a href="/docs/development/#docker-desktop-on-macos-and-raspberry-pi">Mac and Pi test procedure</a>
+with host identification, CLI deployment, Caddy routing and restart checks in arm64 CI.</li>
+<li>[x] Direct public HTTPS and both internal Caddy origins on the GCP VPS (2026-12-12).</li>
+<li>[ ] Cloudflare named tunnel with a real domain and public hostnames (token flow already works).</li>
+<li>[ ] Tailscale Funnel with a real tailnet and auth key.</li>
+<li>[ ] Docker Desktop on macOS; a real Raspberry Pi.</li>
+<li>[x] A device on another network reaching a laptop-hosted app over HTTPS (quick tunnel, 2026-12-12).</li>
+</ul>
+<h2 id="10-laptop-hosting-quality-of-life">10. Laptop hosting quality of life</h2>
+<ul>
+<li>[x] Windows idle sleep warning and keep-awake option with <a href="/docs/compose/">the PowerShell launcher</a>.</li>
+<li>[x] Warn on a lost dashboard connection, retry and recover automatically. The Windows power helper
+continues monitoring across a temporary Docker outage.</li>
+<li>[x] <strong>Settings → Hosting status → Warn before pause</strong> announces a planned Docker Desktop
+pause to signed-in users for two minutes. Admins can cancel it. It never pauses Docker itself.</li>
+<li>[x] <a href="/docs/compose/#automatic-pause-warnings">Automatic pause warnings</a>. <code>zyvo pause</code> warns users
+for two minutes before stopping local hosting. An admin can cancel the pause in Hosting status.</li>
+<li>[x] Windows sends a notification when it detects a Docker Desktop pause or recovery. A direct
+click in Docker Desktop has no advance signal. Use <code>zyvo pause</code> for advance notice.</li>
+<li>[x] Start the stack and tunnels when Docker Desktop starts (and document Docker's autostart).</li>
+<li>[x] Rotate a tunnel token from the dashboard, with a note to refresh it in Cloudflare if exposed.</li>
+<li>[x] Simple status page: which apps are up, which public links and tunnels are active.</li>
+</ul>
+<h2 id="11-hardening">11. Hardening</h2>
+<ul>
+<li>[x] The proxy ends a request when an app dies while answering, instead of leaving it open.</li>
+<li>[x] Sign-in limits count per visitor and account, so nobody can lock the owner out. Answers take the
+same time whether or not the email has an account.</li>
+<li>[x] Warm serverless requests skip Docker and Postgres.</li>
+<li>[x] Static files are streamed, with range requests (video seeking) and more file types.</li>
+<li>[x] <a href="/docs/deploy/static/">Output folder</a> setting for static sites.</li>
+<li>[x] Delete a project or <a href="/docs/start/ssh/">SSH server</a> when the server is gone.</li>
+<li>[x] <a href="/docs/deploy/builds/">Several builds at once</a>, with CPU and memory limits for all of them together.</li>
+<li>[x] <a href="/docs/architecture/#secrets">Secrets encrypted</a> in the database, with the key kept outside it.</li>
+<li>[x] <a href="/docs/accounts/">Reset codes, account deletion with transfer, expiring CLI logins</a>.</li>
+<li>[x] <a href="/docs/architecture/#networks">A network per team or account</a>, so apps of others are out of reach.</li>
+<li>[ ] Run the changed <a href="https://github.com/Akgithub2028/zyvo/blob/main/.github/workflows/e2e.yml">e2e workflow</a> on GitHub (VM installer, arm64, SSH server).</li>
+</ul>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/roadmap/v4/"><span>← Previous</span><strong>Version 4</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/roadmap/v5.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#verification-on-2026-12-12">Verification on 2026-12-12</a></li><li class="toc-h2"><a href="#what-happened-on-2026-12-12-the-starting-point-for-v5">What happened on 2026-12-12 (the starting point for v5)</a></li><li class="toc-h2"><a href="#1-documentation-and-architecture">1. Documentation and architecture</a></li><li class="toc-h2"><a href="#2-one-command-start">2. One-command start</a></li><li class="toc-h2"><a href="#3-first-run-setup-in-the-browser">3. First-run setup in the browser</a></li><li class="toc-h2"><a href="#4-public-link-without-a-domain">4. Public link without a domain</a></li><li class="toc-h2"><a href="#5-cli-profiles">5. CLI profiles</a></li><li class="toc-h2"><a href="#6-environment-variables-from-env-files">6. Environment variables from .env files</a></li><li class="toc-h2"><a href="#7-root-directory-monorepos">7. Root directory (monorepos)</a></li><li class="toc-h2"><a href="#8-smaller-images">8. Smaller images</a></li><li class="toc-h2"><a href="#9-finish-v4s-untested-paths">9. Finish v4&#x27;s untested paths</a></li><li class="toc-h2"><a href="#10-laptop-hosting-quality-of-life">10. Laptop hosting quality of life</a></li><li class="toc-h2"><a href="#11-hardening">11. Hardening</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

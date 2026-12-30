@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Deploy Node.js or Next.js | Zyvo Docs</title>
+  <meta name="description" content="Sign in with the CLI and open your app folder. For Git deployments, put the same files at the repository root and choose Server in New project.">
+  <meta property="og:title" content="Deploy Node.js or Next.js | Zyvo Docs">
+  <meta property="og:description" content="Sign in with the CLI and open your app folder. For Git deployments, put the same files at the repository root and choose Server in New project.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/" aria-current="page">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Deploy</span><span aria-hidden="true">/</span><span>Node.js and Next.js</span></div>
+      <article class="doc-content"><h1 id="deploy-nodejs-or-nextjs">Deploy Node.js or Next.js</h1>
+<p><a href="/docs/deploy/cli/">Sign in with the CLI</a> and open your app folder. For Git deployments, put the same files at the repository root and choose <strong>Server</strong> in <strong>New project</strong>.</p>
+<ol>
+<li>Keep <code>package.json</code> and your lockfile together. For Next.js with server rendering, check that <code>scripts</code> includes both commands.</li>
+</ol>
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  &quot;scripts&quot;: {
+    &quot;build&quot;: &quot;next build&quot;,
+    &quot;start&quot;: &quot;next start&quot;
+  }
+}
+</code></pre></div>
+<ol start="2">
+<li>Deploy from the directory containing <code>package.json</code>.</li>
+</ol>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>zyvo deploy --mode server --port 3000
+</code></pre></div>
+<ol start="3">
+<li>Open the printed URL. For a Node server, bind to <code>0.0.0.0</code> and read <code>process.env.PORT</code>. A static export that writes <code>out/index.html</code> can use <a href="/docs/deploy/static/">static mode</a>.</li>
+<li>In <strong>Configuration → Environment variables</strong>, add runtime credentials such as mail settings. Only use <code>NEXT_PUBLIC_</code> for values visitors can see. Save and redeploy. If the first build needs variables, configure the project before deploying from Git or rerun <code>zyvo deploy</code> after saving them.</li>
+</ol>
+<p>The worker honors an existing Dockerfile. Otherwise it chooses a package manager from the lockfile and a Node version from <code>.nvmrc</code>, <code>.node-version</code> or <code>engines.node</code>, defaulting to Node 24. See <a href="/docs/deploy/builds/">build settings</a> for command overrides.</p>
+<h2 id="multiple-node-workers">Multiple Node workers</h2>
+<p>For a stateless HTTP app, install PM2 as a production dependency with <code>npm install pm2</code>. Use <a href="https://pm2.keymetrics.io/docs/usage/docker-pm2-nodejs/">PM2's Docker runtime</a> in the start script. This example uses <a href="https://pm2.keymetrics.io/docs/usage/cluster-mode/">two worker processes</a> on one port.</p>
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;pm2-runtime start server.js -i 2&quot;
+  }
+}
+</code></pre></div>
+<p>Choose <strong>Server</strong> mode and set the project's CPU and memory limits for the combined workers. A two-worker app needs enough RAM for both Node processes and PM2. Keep sessions in shared storage. Zyvo manages the container and PM2 manages its workers. See <a href="/docs/logs/">Logs and hardware usage</a> for container output and CPU readings.</p>
+<h2 id="image-size">Image size</h2>
+<p>For a single-package Next.js app using the standard scripts above, Zyvo requests standalone output and copies the traced server, static assets and public folder to a small Node runtime. An explicit Next configuration can override the default. If no standalone server was generated, Zyvo falls back to <code>next start</code>. A custom start command or Dockerfile lets you control runtime files yourself.</p>
+<p>Generated single-package npm server images prune dev dependencies after building. Zyvo skips pruning for custom commands, workspaces and start scripts referencing development tools. Keep runtime packages in <code>dependencies</code>. Check the image size in the build log or <strong>Deployments</strong>. For a Compose project this is the public service's image.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/deploy/cli/"><span>← Previous</span><strong>Deploy with the CLI</strong></a><a class="page-next" href="/docs/deploy/python/"><span>→ Next</span><strong>Python</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/deploy/node.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#multiple-node-workers">Multiple Node workers</a></li><li class="toc-h2"><a href="#image-size">Image size</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

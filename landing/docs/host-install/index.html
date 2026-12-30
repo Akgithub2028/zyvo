@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Native host installation | Zyvo Docs</title>
+  <meta name="description" content="For Docker Desktop or a fully containerized server, see Compose.">
+  <meta property="og:title" content="Native host installation | Zyvo Docs">
+  <meta property="og:description" content="For Docker Desktop or a fully containerized server, see Compose.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/" aria-current="page">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Getting started</span><span aria-hidden="true">/</span><span>Native host install</span></div>
+      <article class="doc-content"><h1 id="native-host-installation">Native host installation</h1>
+<p>For Docker Desktop or a fully containerized server, see <a href="/docs/compose/">Compose</a>.</p>
+<h2 id="windows-host-with-wsl2">Windows host with WSL2</h2>
+<p>Use a dedicated Ubuntu or Debian WSL2 distribution with systemd enabled. Zyvo installs Docker Engine, Caddy and the Zyvo services inside that distribution and keeps builds and data on its Linux filesystem. Leave Docker Desktop integration disabled for the selected distribution.</p>
+<p>From PowerShell, check the installed distributions with <code>wsl --list --verbose</code>. If you need a new one, run <code>wsl --install -d Ubuntu</code> and complete Ubuntu's first launch. If the installer reports that systemd is disabled, set <code>systemd=true</code> under <code>[boot]</code> in the distribution's <code>/etc/wsl.conf</code>, then restart the distribution.</p>
+<p>In a Windows checkout of this repository, run the following with your domain. Use <code>-Distribution Debian</code> if your distribution is named Debian.</p>
+<div class="code-block"><div class="code-toolbar"><span>powershell</span><button type="button" class="copy-code">Copy</button></div><pre><code>.\infra\install.ps1 -Domain zyvo.example.com -CheckOnly
+.\infra\install.ps1 -Domain zyvo.example.com
+</code></pre></div>
+<p>The second command provisions the distribution from Zyvo's main branch. It prints the dashboard URL and the setup key for creating the first admin account. If another service already uses port 5432 or 6379 on this machine, pass <code>-PostgresPort 25432 -RedisPort 26379</code> on the first install. Rerun the installer to update. It keeps the configured ports and secrets.</p>
+<p>For public HTTPS, point the domain and its wildcard at the host's public IP. Configure the router, Windows firewall and WSL network to deliver inbound TCP 80 and 443 to Caddy.</p>
+<h3 id="start-zyvo-when-windows-boots">Start Zyvo when Windows boots</h3>
+<p>After installing Zyvo, open an elevated PowerShell as the Windows user who owns the WSL distribution and run:</p>
+<div class="code-block"><div class="code-toolbar"><span>powershell</span><button type="button" class="copy-code">Copy</button></div><pre><code>.\infra\enable-startup.ps1 -Distribution Ubuntu
+</code></pre></div>
+<p>The script registers a boot task under that account and starts it immediately. The task keeps WSL running while systemd starts Docker, Caddy and Zyvo. Rerunning the script updates the same task. Use <code>-WhatIf</code> to preview registration.</p>
+<p>After rebooting, check the dashboard and run <code>wsl -d Ubuntu --exec systemctl is-active zyvo@api zyvo@worker zyvo@proxy docker caddy</code> to check the services. To remove automatic startup, use the task name printed by the script with <code>Stop-ScheduledTask -TaskName &lt;name&gt;</code> and <code>Unregister-ScheduledTask -TaskName &lt;name&gt;</code>.</p>
+<h2 id="linux-vm-one-command-install">Linux VM: one-command install</h2>
+<p>On a fresh Ubuntu (22.04+) or Debian (12+) VM, point DNS at it first (see below), then run:</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>curl -fsSL https://raw.githubusercontent.com/Akgithub2028/zyvo/main/infra/install.sh | sudo bash -s -- --domain zyvo.example.com
+</code></pre></div>
+<p>The installer sets up Docker, Node.js, Caddy, Postgres and Redis, a <code>zyvo</code> service user, the systemd services, HTTPS, and generated secrets (<code>/srv/zyvo/.env</code>). On VMs with less than 2.5 GB of memory it adds a 2 GB swap file (<code>--no-swap</code> skips that). At the end it prints the dashboard URL and the setup key, and saves them to <code>/root/zyvo-credentials.txt</code>. Open the dashboard and create the admin account with that key (see <a href="/docs/accounts/">Accounts</a>). Run the same command again to update Zyvo: secrets, data and accounts are kept. <code>--help</code> lists the options, such as <code>--branch</code>.</p>
+<p>The rest of this section describes the same setup by hand.</p>
+<h2 id="linux-vm-manual-install">Linux VM: manual install</h2>
+<p>Use any Linux VM with systemd, the same Node/npm and Git prerequisites, Docker Engine from Docker's own repository (<code>curl -fsSL https://get.docker.com | sh</code>; it includes the BuildKit/buildx plugin that builds need, which distribution <code>docker.io</code> packages may lack), the <code>railpack</code> binary (0.46.1, from <a href="https://github.com/railwayapp/railpack/releases">its releases</a>) in <code>/usr/local/bin</code>, and stock Caddy 2.8+ installed as a system service. Use a stable public IP. Set A records for your base domain and its wildcard to that IP, for example <code>zyvo.example.com</code> and <code>*.zyvo.example.com</code>. Publish AAAA records only if IPv6 reaches the same VM. Allow inbound TCP 80 and 443, plus administrative SSH access. The API, proxy, database and Redis use loopback.</p>
+<ol>
+<li>Put the checkout at <code>/srv/zyvo</code>. Create a dedicated <code>zyvo</code> Linux user that owns the checkout and can run Docker. Install Node on its system PATH. Docker access is privileged. Use this single-operator installation for repositories you trust.</li>
+<li>Create <code>/srv/zyvo/.env</code> owned by <code>zyvo</code> with mode 600. Set <code>ZYVO_BASE_DOMAIN</code> to the base hostname without a scheme or port. Generate a 64-character hexadecimal <code>ZYVO_API_KEY</code> with <code>openssl rand -hex 32</code>. Set a random hexadecimal <code>POSTGRES_PASSWORD</code> before the first database startup and use it in <code>DATABASE_URL</code>. Set <code>REDIS_URL=redis://127.0.0.1:6379</code>. Generate a webhook secret with <code>openssl rand -hex 32</code> and set <code>GITHUB_WEBHOOK_SECRET</code>. Set <code>ZYVO_SECRET_KEY</code> to another one: it <a href="/docs/architecture/#secrets">encrypts the secrets</a> in the database. Back it up.</li>
+<li>From the root of the checkout, run the following as <code>zyvo</code>.</li>
+</ol>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>npm ci
+npm run build:web
+docker compose --env-file .env -f infra/docker-compose.yml up -d --wait
+npm run migrate
+</code></pre></div>
+<ol start="4">
+<li>Install the services and Caddyfile as an administrator:</li>
+</ol>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>sudo install -m 644 infra/zyvo@.service /etc/systemd/system/
+sudo install -m 644 infra/Caddyfile infra/zyvo-common.caddy /etc/caddy/
+sudo systemctl daemon-reload
+sudo systemctl enable --now zyvo@api zyvo@worker zyvo@proxy
+</code></pre></div>
+<ol start="5">
+<li>Put <code>ZYVO_BASE_DOMAIN</code> and <code>ZYVO_API_KEY</code> in a root-owned mode-600 file at <code>/etc/caddy/zyvo.env</code>. Set the same bootstrap key in <code>/srv/zyvo/.env</code>. Caddy uses the key for its loopback TLS approval check. Give the Caddy service access via <code>sudo systemctl edit caddy</code>:</li>
+</ol>
+<div class="code-block"><div class="code-toolbar"><span>ini</span><button type="button" class="copy-code">Copy</button></div><pre><code>[Service]
+EnvironmentFile=/etc/caddy/zyvo.env
+</code></pre></div>
+<ol start="6">
+<li>Allow the Caddy service to traverse the checkout path and read <code>apps/web/dist</code>. Run <code>sudo systemctl restart caddy</code>, then open the HTTPS base domain and create the admin account with the setup key (<code>ZYVO_API_KEY</code>). Caddy obtains the base certificate automatically. For project hosts, Caddy checks the slug against the API before obtaining a certificate on first access. Wildcard DNS covers newly created projects with no DNS changes per project. Certificates are issued per hostname.</li>
+</ol>
+<h2 id="lan-on-a-linux-host">LAN on a Linux host</h2>
+<p>Devices on the same network reach the dashboard at <code>http://&lt;machine IP&gt;</code> and apps at <code>http://&lt;slug&gt;.&lt;base domain&gt;</code>. A name for every app without setting up DNS: use <code>&lt;your IP with dashes&gt;.sslip.io</code> as the base domain, for example <code>192-168-1-20.sslip.io</code>. The public sslip.io DNS answers <code>anything.192-168-1-20.sslip.io</code> with <code>192.168.1.20</code>, so phones and other computers find the apps. The host installer picks this domain itself with <code>--mode lan</code>:</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>curl -fsSL https://raw.githubusercontent.com/Akgithub2028/zyvo/main/infra/install.sh | sudo bash -s -- --mode lan
+</code></pre></div>
+<p>Give the machine a fixed address in your router (a DHCP reservation), since the domain contains it. Some routers block DNS answers with private addresses (&quot;DNS rebinding protection&quot;); allow <code>sslip.io</code> there, or use a domain from your own local DNS (for example <code>zyvo.home</code> with a wildcard entry). Apps are plain HTTP: browsers treat them as insecure origins (no service workers, no secure cookies).</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/start/vps/"><span>← Previous</span><strong>VPS with a domain</strong></a><a class="page-next" href="/docs/start/share/"><span>→ Next</span><strong>Temporary public links</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/host-install.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#windows-host-with-wsl2">Windows host with WSL2</a></li><li class="toc-h3"><a href="#start-zyvo-when-windows-boots">Start Zyvo when Windows boots</a></li><li class="toc-h2"><a href="#linux-vm-one-command-install">Linux VM: one-command install</a></li><li class="toc-h2"><a href="#linux-vm-manual-install">Linux VM: manual install</a></li><li class="toc-h2"><a href="#lan-on-a-linux-host">LAN on a Linux host</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

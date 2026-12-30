@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Troubleshooting Zyvo | Zyvo Docs</title>
+  <meta name="description" content="Run these from the Compose checkout. Replace the last URL with the printed dashboard address followed by /api/health for a VPS or a different port.">
+  <meta property="og:title" content="Troubleshooting Zyvo | Zyvo Docs">
+  <meta property="og:description" content="Run these from the Compose checkout. Replace the last URL with the printed dashboard address followed by /api/health for a VPS or a different port.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/" aria-current="page">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Manage</span><span aria-hidden="true">/</span><span>Troubleshooting</span></div>
+      <article class="doc-content"><h1 id="troubleshooting-zyvo">Troubleshooting Zyvo</h1>
+<h2 id="does-the-platform-respond">Does the platform respond?</h2>
+<p>Run these from the Compose checkout. Replace the last URL with the printed dashboard address followed by <code>/api/health</code> for a VPS or a different port.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>docker compose --env-file zyvo.env ps -a
+docker compose --env-file zyvo.env logs --tail 50 api worker proxy caddy
+curl -fsS http://127.0.0.1/api/health
+</code></pre></div>
+<p>In Windows PowerShell use <code>curl.exe</code>. HTTP 503 means PostgreSQL or Redis is unavailable. Check their container status and logs first. A 200 verifies those dependencies. Check the app separately. Redact credentials before sharing diagnostics. Older init logs can contain the root key.</p>
+<h2 id="ports-80-or-443-are-taken">Ports 80 or 443 are taken</h2>
+<p>Check Docker port mappings with <code>docker ps</code>. For host processes use PowerShell or Linux.</p>
+<div class="code-block"><div class="code-toolbar"><span>powershell</span><button type="button" class="copy-code">Copy</button></div><pre><code>Get-NetTCPConnection -State Listen -LocalPort 80,443
+</code></pre></div>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>sudo ss -ltnp &#x27;sport = :80 or sport = :443&#x27;
+</code></pre></div>
+<p>If the dashboard address stops working after a network change, sign in on the host at <code>http://127.0.0.1:4080</code> and use <strong>Settings → Network → Restore zyvo.env</strong>. If that port is busy, choose a free <code>ZYVO_LOCAL_PORT</code> in <code>zyvo.env</code> and rerun the launcher.</p>
+<p>For LAN or tunnel mode set <code>ZYVO_HTTP_PORT=8088</code> and <code>ZYVO_HTTPS_PORT=8443</code> in <a href="/docs/compose/">zyvo.env</a> and rerun the launcher. The LAN dashboard and app URLs now include <code>:8088</code>. Public HTTPS still needs the standard external ports routed to Caddy.</p>
+<h2 id="the-dashboard-opens-but-the-app-does-not">The dashboard opens but the app does not</h2>
+<ul>
+<li><strong>LAN DNS</strong>. Run <code>nslookup hello.192-168-1-20.sslip.io</code> with your slug and IP. It should return the laptop's LAN address. Check for address changes, Wi-Fi client isolation, firewall restrictions and router filtering of private DNS answers. Local wildcard DNS is an alternative.</li>
+<li><strong>Public DNS</strong>. Check both the base domain and an actual app hostname. Remove stale AAAA records if IPv6 goes elsewhere. Check the wildcard record, inbound TCP 80/443 and Caddy logs. For <a href="/docs/domains/">custom domains</a>, complete the requested TXT verification.</li>
+<li><strong>Routing</strong>. Confirm a deployment is live and use its exact hostname. For an SSH project check DNS against the remote server and run <strong>Servers → Check server</strong>.</li>
+</ul>
+<h2 id="the-build-fails-or-the-container-never-becomes-ready">The build fails or the container never becomes ready</h2>
+<p>Open the failed deployment's build log. For a package install error, match the lockfile to the manifest and verify the language version. For missing start commands, check the project root, <a href="/docs/deploy/builds/">framework files</a> and <strong>Configuration → General</strong>. An existing Dockerfile controls its own build.</p>
+<p>Check <strong>Runtime Logs</strong> for crashes. Bind the app to <code>0.0.0.0</code> on the configured container port. A health path must return 2xx or 3xx without a login. For static projects check the <a href="/docs/deploy/static/">output directory</a>. Save missing environment variables and redeploy.</p>
+<h2 id="the-tunnel-is-connected-but-the-url-fails">The tunnel is connected but the URL fails</h2>
+<p>Check the local app first. For <a href="/docs/start/cloudflare/">Cloudflare</a> confirm both public hostnames, certificate coverage and the dashboard's origin address. Inside Compose the service is <code>http://caddy:8081</code>. If the token was exposed, rotate it at Cloudflare and paste the replacement only into the dashboard.</p>
+<p>For a <a href="/docs/start/share/">quick tunnel</a> check that its terminal is running, the URL is current and the Host override matches the app. For <a href="/docs/start/funnel/">Funnel</a>, check the node's status, policy and HTTPS settings. Keep Docker running and the laptop awake.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/logs/"><span>← Previous</span><strong>Logs and metrics</strong></a><a class="page-next" href="/docs/concepts/"><span>→ Next</span><strong>Concepts</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/troubleshooting.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#does-the-platform-respond">Does the platform respond?</a></li><li class="toc-h2"><a href="#ports-80-or-443-are-taken">Ports 80 or 443 are taken</a></li><li class="toc-h2"><a href="#the-dashboard-opens-but-the-app-does-not">The dashboard opens but the app does not</a></li><li class="toc-h2"><a href="#the-build-fails-or-the-container-never-becomes-ready">The build fails or the container never becomes ready</a></li><li class="toc-h2"><a href="#the-tunnel-is-connected-but-the-url-fails">The tunnel is connected but the URL fails</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

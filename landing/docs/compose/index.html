@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Install and update with Docker Compose | Zyvo Docs</title>
+  <meta name="description" content="Use Docker Engine with Compose on Linux or Docker Desktop with Linux containers on Windows or macOS. Start Docker, then get the checkout.">
+  <meta property="og:title" content="Install and update with Docker Compose | Zyvo Docs">
+  <meta property="og:description" content="Use Docker Engine with Compose on Linux or Docker Desktop with Linux containers on Windows or macOS. Start Docker, then get the checkout.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/" aria-current="page">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Getting started</span><span aria-hidden="true">/</span><span>Installation</span></div>
+      <article class="doc-content"><h1 id="install-and-update-with-docker-compose">Install and update with Docker Compose</h1>
+<p>Use Docker Engine with Compose on Linux or Docker Desktop with Linux containers on Windows or macOS. Start Docker, then get the checkout.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>git clone https://github.com/Akgithub2028/zyvo.git
+cd zyvo
+</code></pre></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>PowerShell</th>
+<th>Linux or macOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start or update from published images</td>
+<td><code>.\install.ps1</code></td>
+<td><code>sh install.sh</code></td>
+</tr>
+<tr>
+<td>Build from this checkout</td>
+<td><code>.\install.ps1 -Build</code></td>
+<td><code>sh install.sh --build</code></td>
+</tr>
+<tr>
+<td>Use only cached images</td>
+<td><code>.\install.ps1 -Offline</code></td>
+<td><code>sh install.sh --offline</code></td>
+</tr>
+<tr>
+<td>Show local services and workloads</td>
+<td><code>.\install.ps1 -Action status</code></td>
+<td><code>sh install.sh status</code></td>
+</tr>
+<tr>
+<td>Warn users for two minutes, then stop local hosting</td>
+<td><code>.\install.ps1 -Action pause</code></td>
+<td><code>sh install.sh pause</code></td>
+</tr>
+<tr>
+<td>Stop this installation immediately</td>
+<td><code>.\install.ps1 -Action stop</code></td>
+<td><code>sh install.sh stop</code></td>
+</tr>
+<tr>
+<td>Resume from cached images</td>
+<td><code>.\install.ps1 -Action start</code></td>
+<td><code>sh install.sh start</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the build option to include unreleased changes. Stop records which local apps, databases and tunnel connectors were running for this instance. Start resumes those workloads and brings the stack back up. Remote SSH servers and other installations are outside this command's scope.</p>
+<p>The launcher waits for the stack, prints the dashboard URL and shows a setup key while the first admin account is pending. Enter it only in your dashboard. It remains a root credential after setup. Keep terminal output private. Zyvo mounts the host Docker socket and can control the machine. Restrict deployment access to trusted users and repositories.</p>
+<h2 id="first-admin">First admin</h2>
+<p>Open <code>http://127.0.0.1:4080</code> on the Docker host. On <a href="https://docs.docker.com/engine/network/port-publishing/">Docker Engine 28 or newer</a> the private dashboard can create the first admin without the key. Anyone with local access can claim a fresh install. Set it up promptly and never forward this port. Older engines and remote browsers require the setup key. Use HTTPS for remote setup.</p>
+<p>The welcome screen offers LAN, a temporary link for one app, or a domain. Choosing a link explains where to enable sharing after deployment. You confirm publication separately.</p>
+<h2 id="network-settings">Network settings</h2>
+<p>On a new install the default is LAN mode at <code>http://localhost</code>. Apps use <code>http://&lt;slug&gt;.localhost</code> on this computer. Docker publishes the HTTP and HTTPS ports on all interfaces, so other devices may still reach the dashboard by IP. Use a trusted network and restrict inbound access as needed.</p>
+<p>To choose a different initial address, follow the <a href="/docs/start/lan/">LAN</a>, <a href="/docs/start/vps/">VPS</a> or <a href="/docs/start/cloudflare/">Cloudflare</a> guide. On upgrade the launcher reads the existing Compose Caddy container's mode, base domain and ports, even if stopped. If the container is gone, supply the desired settings before starting.</p>
+<p>The launcher creates <code>zyvo.env</code> beside <code>compose.yaml</code>. To customize ports before the first start, copy <a href="https://github.com/Akgithub2028/zyvo/blob/main/infra/docker/zyvo.env.example">zyvo.env.example</a> to <code>zyvo.env</code> first. Use one unquoted assignment per line.</p>
+<div class="code-block"><div class="code-toolbar"><span>dotenv</span><button type="button" class="copy-code">Copy</button></div><pre><code>ZYVO_MODE=lan
+ZYVO_BASE_DOMAIN=192-168-1-20.sslip.io
+ZYVO_HTTP_PORT=80
+ZYVO_HTTPS_PORT=443
+ZYVO_LOCAL_PORT=4080
+</code></pre></div>
+<p>To change the mode or base domain, use <strong>Settings → Network</strong> as an admin. Caddy reloads without restarting apps. If reload fails, Zyvo restores the previous settings. This does not configure DNS, certificates at Cloudflare or tunnel hostnames. Keep the local dashboard available until the new address works. A change of address requires signing in again and can change quick links.</p>
+<p>Dashboard changes persist in the <code>network_settings</code> volume and take precedence over <code>zyvo.env</code>. Use <strong>Restore zyvo.env</strong> to clear them. Edit the file and rerun the launcher to apply port or default changes. A conflicting mode or domain flag stops with a message so an old command cannot overwrite saved settings. For a public VPS, keep external TCP 80 and 443 routed to Caddy. A tunnel uses internal port 8081 regardless of the published ports.</p>
+<p>The launchers ignore the development <code>.env</code> and matching shell overrides. To pin a published image, set <code>ZYVO_VERSION</code> to its tag in <code>zyvo.env</code>. Set any previous custom image or janitor settings there before updating. Keep tokens and app credentials out of this file.</p>
+<p><code>ZYVO_BUILD_CONCURRENCY</code>, <code>ZYVO_BUILD_CPUS</code> and <code>ZYVO_BUILD_MEMORY_MB</code> in the same file set <a href="/docs/deploy/builds/">how much of the machine builds may use</a>.</p>
+<p>For direct Docker commands include the file explicitly. Shell variables still take precedence with raw Compose commands.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>docker compose --env-file zyvo.env ps
+docker compose --env-file zyvo.env logs --tail 50 api worker caddy
+</code></pre></div>
+<h2 id="laptop-hosting">Laptop hosting</h2>
+<p>Enable Docker Desktop's option to start when you sign in. After an initial launch, the services, app containers and tunnel connectors use Docker's <code>unless-stopped</code> policy. Manually stopped containers stay stopped. Run the launcher again to start the platform. A quick tunnel gets a new URL when its connector restarts.</p>
+<p>On Windows, run <code>.\install.ps1 -Offline -MonitorSleep</code> to report the active power plan's estimated idle timeout. <strong>Settings → Hosting status</strong> warns in the last two minutes. Use <code>.\install.ps1 -Offline -KeepAwake</code> instead to prevent automatic idle sleep. Keep that terminal open. Ctrl+C releases the request without changing your power plan. Closing the lid, choosing Sleep, battery protection and Docker Desktop suspension can still interrupt hosting. The estimate uses last keyboard or mouse activity. It cannot predict every sleep or Docker shutdown.</p>
+<h3 id="automatic-pause-warnings">Automatic pause warnings</h3>
+<p>From the Zyvo checkout, use <code>zyvo pause</code> or the <strong>pause</strong> command above. The launcher automatically starts a two-minute countdown on signed-in dashboards, then stops this installation's services, apps, databases and connectors. The dashboard checks for notices every 15 seconds. An admin can choose <strong>Settings → Hosting status → Cancel pause</strong> during the countdown to keep hosting online. Use <code>zyvo start</code> to bring the installation back. Other Docker projects keep running.</p>
+<p>The launcher needs the updated API and dashboard. If it cannot confirm the warning or another countdown is active, it leaves hosting running. The immediate <strong>stop</strong> command still skips the countdown. Pausing Zyvo uses the normal stop and start process, so temporary links can change.</p>
+<p>On Windows the PowerShell launcher automatically starts a small background watcher when using the local <code>desktop-linux</code> context and a Docker Desktop version with the <a href="https://docs.docker.com/reference/cli/docker/desktop/status/">status command</a>. It checks every ten seconds and sends a Windows notification when it detects a pause or recovery, even with the dashboard closed. Windows notification settings can silence these alerts. The watcher exits when it sees the API container stop or disappear. It does not install a startup task. Use <code>-NoDesktopAlerts</code> to skip launching it.</p>
+<p>If you plan to pause <strong>all</strong> of Docker Desktop yourself, <strong>Settings → Hosting status → Warn before pause</strong> still sends a two-minute notice without stopping anything.</p>
+<p><a href="https://docs.docker.com/desktop/use-desktop/resource-saver/">Docker Desktop Resource Saver</a> requires all containers to stop before it activates. Clicking Pause directly in Docker Desktop interrupts hosting immediately. Zyvo can detect the interruption only after it starts. The dashboard warns when it loses contact and retries automatically.</p>
+<p><strong>Hosting status</strong> also shows local app containers, static directories, last remote deployment states, shared URLs and configured connectors. These are process and deployment checks. Test the public address separately from another network.</p>
+<h2 id="backups">Backups</h2>
+<p>Compose keeps generated credentials in the <code>secrets</code> volume and Zyvo metadata in PostgreSQL. Before updating, save a database dump from a POSIX shell and keep it private.</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" class="copy-code">Copy</button></div><pre><code>docker compose --env-file zyvo.env exec -T postgres pg_dump -U zyvo -Fc zyvo &gt; &quot;zyvo-$(date +%F).dump&quot;
+docker compose --env-file zyvo.env exec -T api cat /secrets/secret-key &gt; zyvo-secret-key
+</code></pre></div>
+<p>The second file is the key that <a href="/docs/architecture/#secrets">encrypts the secrets</a> in the dump. You need both to restore. Store them apart from each other: together they reveal every credential. To put the key back, write it to <code>/secrets/secret-key</code> in the <code>secrets</code> volume. On a host install the key is <code>ZYVO_SECRET_KEY</code> in <code>/srv/zyvo/.env</code>.</p>
+<p>Keep an off-machine copy along with <code>zyvo.env</code> and backups of the secrets, network_settings, data (uploads, static sites, local backups), app volumes and any <a href="/docs/databases/">managed databases</a>. Deleting Compose volumes destroys persistent state.</p>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/"><span>← Previous</span><strong>Overview</strong></a><a class="page-next" href="/docs/start/lan/"><span>→ Next</span><strong>Local network</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/compose.md">View source ↗</a></footer>
+    </main>
+    <aside class="doc-toc"><h2>On this page</h2><ul><li class="toc-h2"><a href="#first-admin">First admin</a></li><li class="toc-h2"><a href="#network-settings">Network settings</a></li><li class="toc-h2"><a href="#laptop-hosting">Laptop hosting</a></li><li class="toc-h3"><a href="#automatic-pause-warnings">Automatic pause warnings</a></li><li class="toc-h2"><a href="#backups">Backups</a></li></ul><a class="back-top" href="#main">↑ Back to top</a></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

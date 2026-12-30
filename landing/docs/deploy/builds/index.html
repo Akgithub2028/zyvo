@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>How deployments behave | Zyvo Docs</title>
+  <meta name="description" content="The following defaults apply to single-app projects. Compose projects follow their own lifecycle.">
+  <meta property="og:title" content="How deployments behave | Zyvo Docs">
+  <meta property="og:description" content="The following defaults apply to single-app projects. Compose projects follow their own lifecycle.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="logo" href="/" aria-label="Zyvo home"><img src="/favicon.svg" alt="" width="32" height="32">zyvo<span>.</span></a>
+      <a class="docs-brand-label" href="/docs/">Documentation</a>
+      <button type="button" class="docs-search-trigger" id="search-trigger" aria-label="Search documentation" aria-haspopup="dialog"><span aria-hidden="true" class="search-icon"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <a class="docs-github" href="https://github.com/Akgithub2028/zyvo">GitHub ↗</a>
+      <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="doc-nav">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="doc-nav"><nav aria-label="Documentation"><div class="nav-group"><h2>Getting started</h2><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/compose/">Installation</a></li><li><a href="/docs/start/lan/">Local network</a></li><li><a href="/docs/start/vps/">VPS with a domain</a></li><li><a href="/docs/host-install/">Native host install</a></li><li><a href="/docs/start/share/">Temporary public links</a></li><li><a href="/docs/start/cloudflare/">Cloudflare Tunnel</a></li><li><a href="/docs/start/funnel/">Tailscale Funnel</a></li><li><a href="/docs/start/ssh/">Multiple servers</a></li></ul></div><div class="nav-group"><h2>Deploy</h2><ul><li><a href="/docs/deploy/github/">GitHub integration</a></li><li><a href="/docs/deploy/cli/">Deploy with the CLI</a></li><li><a href="/docs/deploy/node/">Node.js and Next.js</a></li><li><a href="/docs/deploy/python/">Python</a></li><li><a href="/docs/deploy/static/">Static sites</a></li><li><a href="/docs/deploy/compose/">Docker Compose apps</a></li><li><a href="/docs/deploy/monorepo/">Monorepos</a></li><li><a href="/docs/deploy/builds/" aria-current="page">Builds and rollbacks</a></li></ul></div><div class="nav-group"><h2>Manage</h2><ul><li><a href="/docs/domains/">Custom domains</a></li><li><a href="/docs/databases/">Databases and backups</a></li><li><a href="/docs/accounts/">Accounts and teams</a></li><li><a href="/docs/logs/">Logs and metrics</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div><div class="nav-group"><h2>Understand</h2><ul><li><a href="/docs/concepts/">Concepts</a></li><li><a href="/docs/architecture/">Architecture</a></li></ul></div><div class="nav-group"><h2>Develop</h2><ul><li><a href="/docs/development/">Local development</a></li><li><a href="/docs/roadmap/">Roadmap</a></li><li><a href="/docs/roadmap/v4/">Version 4</a></li><li><a href="/docs/roadmap/v5/">Version 5</a></li></ul></div></nav></aside>
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Deploy</span><span aria-hidden="true">/</span><span>Builds and rollbacks</span></div>
+      <article class="doc-content"><h1 id="how-deployments-behave">How deployments behave</h1>
+<p>The following defaults apply to single-app projects. Compose projects follow <a href="/docs/deploy/compose/">their own lifecycle</a>.</p>
+<ul>
+<li>
+<p><strong>Zero downtime.</strong> A new version starts next to the running one and only receives traffic once it is ready: its container port accepts connections or, when a <em>health check path</em> is set (Configuration → Healthcheck), that path answers 2xx/3xx. If it crashes or never becomes ready, the deployment fails, its last output is added to the build log, and the old version keeps serving. The old container then gets 10 seconds to finish in-flight requests.</p>
+</li>
+<li>
+<p><strong>Builds.</strong> A repository with a <code>Dockerfile</code> is built with it. Otherwise, with a <code>package.json</code>, Zyvo generates one for Node.js and Bun apps: it picks the Node version from <code>.nvmrc</code>, <code>.node-version</code> or <code>engines.node</code>, installs with the lockfile's package manager (<code>npm ci</code>, pnpm, Yarn, Bun) using a persistent download cache, runs the <code>build</code> script, and runs the app as an unprivileged user with <code>NODE_ENV=production</code>. A folder of plain HTML with none of these is served as a static site. Apps receive <code>PORT</code> set to the container port. Variables with public framework prefixes (<code>NEXT_PUBLIC_</code>, <code>VITE_</code>, <code>REACT_APP_</code>, ...) are also available at build time; other variables reach generated Node servers at runtime. Static builds receive all project variables. Keep secrets out of static projects.</p>
+</li>
+<li>
+<p><strong>Other languages.</strong> A repository with no <code>Dockerfile</code> and no <code>package.json</code> is built with <a href="https://railpack.com">Railpack</a>: Python (<code>requirements.txt</code>, <code>pyproject.toml</code>), Go (<code>go.mod</code>), PHP (<code>composer.json</code> or <code>index.php</code>), Ruby (<code>Gemfile</code>) and Java (<code>pom.xml</code>, Gradle). Railpack also recognises Rust, Elixir, Deno, .NET and a plain <code>start.sh</code> script; those are not part of Zyvo's own tests. The build log names what was found and what will run:</p>
+<div class="code-block"><div class="code-toolbar"><span>text</span><button type="button" class="copy-code">Copy</button></div><pre><code>Detected: Python (python 3.13.18; pip, flask)
+  Install  pip install -r requirements.txt   [detected]
+  Build    (none)
+  Start    gunicorn --bind 0.0.0.0:${PORT:-8000} app:app   [detected]
+</code></pre></div>
+<p>The app must listen on <code>0.0.0.0</code> and the port in <code>$PORT</code>. Project variables are available to install and build steps as build secrets, never as image layers. Ruby apps need a committed <code>Gemfile.lock</code>. PHP apps are served by FrankenPHP on the project's container port. A repository that also has an <code>index.html</code> (a PHP site, say) is still built as an app, not served as static files. If nothing is recognised, the deployment fails and says what to add: the language's project file, a <code>start.sh</code>, or a <code>Dockerfile</code>. If the language is recognised but no way to start the app is, it asks for a start command.</p>
+</li>
+<li>
+<p><strong>Build and start commands.</strong> Configuration → General has an install, a build and a start command per project. Each one is independent: an empty field keeps what Zyvo detected (shown in the field as its placeholder after the first deployment), and a filled one replaces just that step and is marked <code>[project setting]</code> in the build log. They apply to Node.js and Railpack builds, and the install and build commands to static builds; a repository's own <code>Dockerfile</code> ignores them, and the log says so. A command is one shell line; project variables are available to it. For Railpack builds the install command runs after the language's own setup (a Python virtualenv is already active, so <code>pip install -r requirements-prod.txt</code> is enough); languages that build in one step (Java, plain PHP) run it just before the build. Changes apply on the next deployment.</p>
+</li>
+<li>
+<p><strong>Limits.</strong> A build is stopped after 20 minutes (<code>ZYVO_BUILD_TIMEOUT_SEC</code>). Builds can be cancelled from the deployment page. When several deployments of one project are queued, only the newest is built.</p>
+</li>
+<li>
+<p><strong>Several builds at once.</strong> Projects build side by side, one per 2 CPUs and 2 GB of build memory, at most 4 (<code>ZYVO_BUILD_CONCURRENCY</code>). One project builds one deployment at a time; the next one waits without holding up others.</p>
+</li>
+<li>
+<p><strong>Build resources.</strong> Builds run in a BuildKit container (<code>buildx_buildkit_zyvo-railpack0</code>), on SSH servers too. All builds on a machine together get three quarters of its CPUs and memory, so a heavy build does not push out running apps. Change that with <code>ZYVO_BUILD_CPUS</code> and <code>ZYVO_BUILD_MEMORY_MB</code>. The first build downloads BuildKit. If the container cannot start, the build log says so and Docker's own builder is used without limits.</p>
+<p>Set both to <code>0</code> to always use Docker's own builder. Do that if a Dockerfile starts <code>FROM</code> an image that exists only on this machine, or if builds need the registry mirror or HTTP proxy from Docker's own settings: the build container does not know them. Railpack builds still use the container on engines with the classic image store, such as Docker 28.</p>
+</li>
+<li>
+<p><strong>Failures.</strong> If the worker crashes, a build it was running is marked failed within about two minutes, and queued deployments are picked up again. On a normal restart (<code>systemctl restart zyvo@worker</code>) an interrupted build goes back to the queue and starts again.</p>
+</li>
+<li>
+<p><strong>Disk.</strong> The last 5 inactive successful deployments per project keep their images for instant rollback (<code>ZYVO_KEEP_DEPLOYMENTS</code>). Older ones, dangling images, build cache unused for three days, leftover checkouts and orphaned containers are removed every 6 hours. Container logs rotate at 3 × 10 MB per app.</p>
+</li>
+<li>
+<p><strong>Traffic.</strong> WebSockets and server-sent events work. Apps see the original <code>Host</code> and the visitor's address in <code>X-Forwarded-For</code> / <code>X-Real-IP</code>.</p>
+</li>
+<li>
+<p><strong>Health.</strong> <code>GET /api/health</code> returns 200 when Postgres and Redis are reachable and 503 otherwise. Point an uptime monitor at it.</p>
+</li>
+</ul>
+<p><a href="/docs/">Zyvo guides</a></p>
+</article>
+      <nav class="page-pagination" aria-label="Adjacent documentation pages"><a class="page-previous" href="/docs/deploy/monorepo/"><span>← Previous</span><strong>Monorepos</strong></a><a class="page-next" href="/docs/domains/"><span>→ Next</span><strong>Custom domains</strong></a></nav>
+      <footer class="doc-footer"><a href="/">Zyvo home</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/LICENSE">Educational license ↗</a><a href="https://github.com/Akgithub2028/zyvo/blob/main/docs/deploy/builds.md">View source ↗</a></footer>
+    </main>
+    <aside></aside>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><label id="search-title" for="docs-search">Search documentation</label><button class="search-close" type="button" aria-label="Close search">Esc</button></div>
+    <input id="docs-search" type="search" placeholder="Try Docker, deploy, domains…" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>
